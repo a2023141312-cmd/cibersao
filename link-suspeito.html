@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cibersão — Link suspeito</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-banco">
+  <main class="banco-app">
+    <header class="barra-browser">
+      <a href="situacoes.html" class="btn-seta" aria-label="Voltar"><img src="img/seta.png" alt=""></a>
+      <div class="url">www.banc.xllv<span class="favorito">☆</span></div>
+      <a href="situacoes.html" class="btn-fechar" aria-label="Sair"><img src="img/sair.png" alt=""></a>
+    </header>
+
+    <section class="banco-topo">
+      <div class="banco-logo-faixa">
+        <img src="img/bancologo.png" alt="BANCOINC">
+      </div>
+      <nav class="banco-menu" aria-label="Menu do banco">
+        <button class="ativo">Contas</button>
+        <button>Cartões</button>
+        <button>Créditos</button>
+        <button>Benefícios</button>
+      </nav>
+    </section>
+
+    <section class="banco-corpo">
+      <p class="banco-instrucao">Chegaste à página do teu banco, mas parece que já não te lembras da tua palavra-passe. Tenta descobri-la.</p>
+
+      <form class="form-login" onsubmit="event.preventDefault();">
+        <h2>INICIAR SESSÃO</h2>
+
+        <label for="user">Utilizador</label>
+        <input id="user" type="text" value="User209" readonly>
+
+        <label for="pass">Palavra-passe</label>
+        <div class="linha-password">
+          <input id="pass" type="password" value="" readonly>
+          <a href="erro-phishing.html" id="btn-entrar" class="btn-entrar desativado" aria-disabled="true" tabindex="-1">Entrar</a>
+        </div>
+
+        <button type="button" id="btn-esqueci" class="btn-link">Esqueci-me da minha palavra-passe</button>
+      </form>
+    </section>
+  </main>
+  <script src="js/interacoes.js"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+/* ======================================================
+   Cibersão — interações
+   ====================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  iniciarP3();
+  iniciarP4();
+  iniciarP7();
+  iniciarP8();
+  iniciarP10();
+  iniciarP11Typing();
+  iniciarP12();
+  iniciarP16Tabs();
+});
+
+/* ---------- P3: animação das mensagens no texto ---------- */
+function iniciarP3() {
+  const msgTexto = document.querySelector('.msg-recebida .msg-conteudo');
+  const textoResp = document.getElementById('texto-resposta');
+  if (!msgTexto && !textoResp) return;
+
+  if (msgTexto) {
+    msgTexto.style.opacity = '0';
+    msgTexto.style.transition = 'opacity .6s ease, transform .6s ease';
+    msgTexto.style.transform = 'translateY(-6px)';
+    setTimeout(() => {
+      msgTexto.style.opacity = '1';
+      msgTexto.style.transform = 'translateY(0)';
+    }, 400);
+  }
+
+  if (textoResp) {
+    textoResp.style.opacity = '0';
+    textoResp.style.transition = 'opacity .6s ease';
+    const original = textoResp.textContent;
+    textoResp.textContent = '';
+    setTimeout(() => {
+      textoResp.textContent = original;
+      textoResp.style.opacity = '1';
+    }, 1400);
+  }
+}
+
+/* ---------- P4: esqueci-me da palavra-passe ---------- */
+function iniciarP4() {
+  const btn = document.getElementById('btn-esqueci');
+  const pass = document.getElementById('pass');
+  const entrar = document.getElementById('btn-entrar');
+  if (!btn || !pass || !entrar) return;
+
+  btn.addEventListener('click', () => {
+    pass.value = '*********';
+    entrar.classList.remove('desativado');
+    entrar.removeAttribute('aria-disabled');
+    entrar.removeAttribute('tabindex');
+  });
+}
+
+/* ---------- P7: toggle nos botões + contador 1 por produto ---------- */
+function iniciarP7() {
+  const contador = document.getElementById('contador-carrinho');
+  const carrinho = document.querySelector('.loja-carrinho');
+  if (!contador) return;
+
+  const adicionados = new Set();
+
+  document.querySelectorAll('.btn-adicionar').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const produto = btn.closest('.produto');
+      const id = produto ? (produto.dataset.id || produto.querySelector('img')?.src) : btn;
+      const chave = typeof id === 'string' ? id : String(Array.from(document.querySelectorAll('.btn-adicionar')).indexOf(btn));
+
+      if (adicionados.has(chave)) {
+        adicionados.delete(chave);
+        btn.classList.remove('adicionado');
+        btn.textContent = 'Adicionar';
+      } else {
+        adicionados.add(chave);
+        btn.classList.add('adicionado');
+        btn.textContent = 'Adicionado ✓';
+      }
+
+      contador.textContent = adicionados.size;
+    });
+  });
+
+  // O carrinho está sempre clicável (avança para finalizar.html).
+  if (carrinho) {
+    carrinho.style.pointerEvents = 'auto';
+  }
+}
+
+/* ---------- P8: ativa "Encomendar" com a checkbox ---------- */
+function iniciarP8() {
+  const check = document.getElementById('check-aceito');
+  const btn = document.getElementById('btn-encomendar');
+  if (!check || !btn) return;
+
+  check.addEventListener('change', () => {
+    if (check.checked) {
+      btn.classList.remove('desativado');
+      btn.removeAttribute('aria-disabled');
+      btn.removeAttribute('tabindex');
+    } else {
+      btn.classList.add('desativado');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.setAttribute('tabindex', '-1');
+    }
+  });
+}
+
+/* ---------- P10: pop-ups sequenciais a apontar para erros ---------- */
+function iniciarP10() {
+  const popup = document.getElementById('popup-p10');
+  const texto = document.getElementById('popup-p10-texto');
+  const seta = document.getElementById('popup-p10-seta');
+  const btnProximo = document.getElementById('popup-p10-proximo');
+  if (!popup) return;
+
+  const passos = [
+    {
+      texto: 'Muitos browsers atuais identificam automaticamente quando um site é inseguro, emitindo um aviso. No entanto, isto não é 100% garantido — por isso é sempre melhor ter as seguintes informações em mente.',
+      anchor: null
+    },
+    {
+      texto: 'Um site seguro mostra sempre um selo ao lado do URL, como um cadeado ou um escudo. Este site não tem nenhum.',
+      anchor: '#url-p10',
+      offsetX: -140,
+      seta: 'baixo',
+      margemAcima: 6
+    },
+    {
+      texto: 'O link começa por "http" em vez de "https". O "S" significa Segurança — uma camada extra de encriptação que protege os dados.',
+      anchor: '#url-p10',
+      offsetX: -40,
+      seta: 'baixo',
+      margemAcima: 6
+    },
+    {
+      texto: 'O URL tem dois problemas: o nome imita "amazon" mas escreve "amozonite" (erro de escrita), e a extensão é ".xlv" em vez de ".com". Desconfia de nomes parecidos e extensões invulgares.',
+      anchor: '#url-p10',
+      offsetX: 60,
+      seta: 'baixo',
+      margemAcima: 6
+    },
+    {
+      texto: 'Falhas de design: o botão "Adicionar" está desalinhado em relação ao produto e aos restantes botões.',
+      anchor: '.loja-grelha .produto:nth-of-type(2) .btn-adicionar',
+      seta: 'cima',
+      margemAbaixo: 12
+    },
+    {
+      texto: 'Mais um desalinhamento: este botão "Adicionar" também está torto. Um site legítimo teria um layout consistente.',
+      anchor: '.loja-grelha .produto:nth-of-type(4) .btn-adicionar',
+      seta: 'cima',
+      margemAbaixo: 12
+    },
+    {
+      texto: 'Falta informação de contacto: não há telefone, e-mail nem morada. Um site legítimo teria sempre estes dados disponíveis.',
+      anchor: '.loja-rodape-vazio',
+      seta: 'baixo',
+      margemAcima: 12
+    },
+    {
+      texto: 'Mantém-te seguro. Se sentes que algo parece errado, suspeita!',
+      anchor: null
+    },
+    {
+      texto: 'Chegaste ao fim! Clica no X para voltares ao menu principal.',
+      anchor: null,
+      ultimo: true
+    }
+  ];
+
+  let atual = 0;
+
+  function centralizar() {
+    seta.hidden = true;
+    const w = popup.offsetWidth;
+    const h = popup.offsetHeight;
+    popup.style.left = ((window.innerWidth - w) / 2) + 'px';
+    popup.style.top  = ((window.innerHeight - h) / 2) + 'px';
+  }
+
+  function posicionar() {
+    const passo = passos[atual];
+    texto.textContent = passo.texto;
+
+    if (passo.ultimo) {
+      btnProximo.hidden = true;
+    } else {
+      btnProximo.hidden = false;
+    }
+
+    if (passo.anchor) {
+      const el = document.querySelector(passo.anchor);
+      if (el) {
+        requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          const pw = popup.offsetWidth;
+          const ph = popup.offsetHeight;
+          let top, left;
+          if (passo.seta === 'baixo') {
+            top = r.top - ph - (passo.margemAcima || 16);
+            left = r.left + r.width / 2 - pw / 2 + (passo.offsetX || 0);
+          } else if (passo.seta === 'cima') {
+            top = r.bottom + (passo.margemAbaixo || 16);
+            left = r.left + r.width / 2 - pw / 2 + (passo.offsetX || 0);
+          } else {
+            top = r.bottom + 16;
+            left = r.left;
+          }
+          left = Math.max(16, Math.min(left, window.innerWidth - pw - 16));
+          top  = Math.max(16, Math.min(top,  window.innerHeight - ph - 16));
+          popup.style.top  = top + 'px';
+          popup.style.left = left + 'px';
+          seta.hidden = false;
+          seta.setAttribute('data-direcao', passo.seta || 'baixo');
+        });
+      } else {
+        centralizar();
+      }
+    } else {
+      centralizar();
+    }
+  }
+
+  btnProximo.addEventListener('click', () => {
+    if (atual < passos.length - 1) {
+      atual++;
+      posicionar();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (passos[atual] && passos[atual].anchor) posicionar();
+    else centralizar();
+  });
+
+  setTimeout(posicionar, 50);
+}
+
+/* ---------- P11: typewriting nos campos ---------- */
+function iniciarP11Typing() {
+  const user = document.getElementById('user-tk');
+  const email = document.getElementById('email-tk');
+  if (!user || !email) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    user.value = user.dataset.texto || '';
+    email.value = email.dataset.texto || '';
+    return;
+  }
+
+  const userTexto = user.dataset.texto || '';
+  const emailTexto = email.dataset.texto || '';
+  user.value = '';
+  email.value = '';
+
+  function escrever(input, texto, velocidade, callback) {
+    let i = 0;
+    function passo() {
+      if (i <= texto.length) {
+        input.value = texto.slice(0, i);
+        i++;
+        setTimeout(passo, velocidade);
+      } else if (callback) {
+        callback();
+      }
+    }
+    passo();
+  }
+
+  escrever(user, userTexto, 90, () => {
+    setTimeout(() => escrever(email, emailTexto, 60), 700);
+  });
+}
+
+/* ---------- P12: quiz das 12 opções ---------- */
+function iniciarP12() {
+  const form = document.getElementById('form-escolha');
+  if (!form) return;
+
+  const corretas = new Set(['B', 'D', 'H', 'K']);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const marcadas = [...form.querySelectorAll('input[type="checkbox"]:checked')]
+      .map(cb => cb.value);
+
+    if (marcadas.length === 0) return;
+
+    const todasCorretasMarcadas = [...corretas].every(v => marcadas.includes(v));
+    const temErradas = marcadas.some(v => !corretas.has(v));
+
+    if (todasCorretasMarcadas && !temErradas) {
+      window.location.href = 'correto.html';
+    } else {
+      window.location.href = 'incorreto.html';
+    }
+  });
+
+  // Botão "Concluir" invisível sobre a imagem (P12 nova)
+  const btnInvisivel = document.querySelector('.p12-btn-concluir');
+  if (btnInvisivel) {
+    btnInvisivel.addEventListener('click', (e) => {
+      e.preventDefault();
+      form.requestSubmit();
+    });
+  }
+}
+
+/* ---------- P16: tabs no fundo ---------- */
+function iniciarP16Tabs() {
+  const tabs = document.querySelectorAll('.pagina-sobre .tab');
+  if (!tabs.length) return;
+
+  tabs.forEach(tab => {
+    const botao = tab.querySelector('.tab-titulo');
+    const aberta = tab.classList.contains('aberta') || botao.getAttribute('aria-expanded') === 'true';
+    if (aberta) tab.classList.add('aberta');
+    botao.setAttribute('aria-expanded', aberta ? 'true' : 'false');
+
+    botao.addEventListener('click', () => {
+      const vaiAbrir = !tab.classList.contains('aberta');
+      tabs.forEach(t => {
+        t.classList.remove('aberta');
+        t.querySelector('.tab-titulo').setAttribute('aria-expanded', 'false');
+      });
+      if (vaiAbrir) {
+        tab.classList.add('aberta');
+        botao.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+}

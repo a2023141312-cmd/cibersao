@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cibersão — Finalizar</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-loja">
+  <main class="loja-app">
+    <header class="barra-browser">
+      <a href="situacoes.html" class="btn-seta" aria-label="Voltar"><img src="img/seta.png" alt=""></a>
+      <div class="url">http://amozonite.xlv/checkout<span class="favorito">☆</span></div>
+      <a href="situacoes.html" class="btn-fechar" aria-label="Sair"><img src="img/sair.png" alt=""></a>
+    </header>
+
+    <section class="loja-topo">
+      <h1 class="loja-logo">AmOzAnItE</h1>
+      <div class="loja-pesquisa">
+        <input type="search" placeholder="Procurar marcas, produtos..." aria-label="Procurar">
+      </div>
+    </section>
+
+    <section class="checkout-corpo">
+      <p class="checkout-instrucao">Clica no botão "Encomendar" (isto não é uma transação real)</p>
+
+      <h2 class="checkout-titulo">PAGAMENTO</h2>
+
+      <div class="checkout-duas-colunas">
+        <div class="checkout-col">
+          <p class="checkout-cabeca">
+            <img src="img/correio.png" alt="" class="checkout-icone">
+            <span>DADOS DE ENVIO:</span>
+          </p>
+          <p>Nome: XXXX XXXXX</p>
+          <p>Avenida XXX, Lote XXXX, XXXXXX</p>
+          <p>Telemóvel: XXXXXXXXXXXXX</p>
+        </div>
+        <div class="checkout-col">
+          <p>PAGAR COM: Cartão de crédito</p>
+          <p>Nome: XXXXXXXXXX</p>
+          <p>Nome do titular: XXXX XXXXX</p>
+          <p>Válido até XX/XX XXX</p>
+        </div>
+      </div>
+
+      <label class="checkout-aceito">
+        <input type="checkbox" id="check-aceito"> Li e aceito a política de privacidade
+      </label>
+
+      <p class="checkout-total">O TEU TOTAL: XXX EUR</p>
+
+      <a href="erro-compra.html" id="btn-encomendar" class="botao-erro desativado" aria-disabled="true" tabindex="-1">Encomendar</a>
+    </section>
+  </main>
+  <script src="js/interacoes.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cibersão — Site inseguro</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-loja">
+  <main class="loja-app">
+    <header class="barra-browser">
+      <a href="situacoes.html" class="btn-seta" aria-label="Voltar"><img src="img/seta.png" alt=""></a>
+      <div class="url">http://amozonite.xlv<span class="favorito">☆</span></div>
+      <a href="situacoes.html" class="btn-fechar" aria-label="Sair"><img src="img/sair.png" alt=""></a>
+    </header>
+
+    <section class="loja-topo">
+      <h1 class="loja-logo">AmOzAnItE</h1>
+      <div class="loja-pesquisa">
+        <input type="search" placeholder="Procurar marcas, produtos..." aria-label="Procurar">
+      </div>
+      <a href="finalizar.html" class="loja-carrinho" aria-label="Ir para o carrinho">
+        <img src="img/carrinho.png" alt="" class="icone-carrinho">
+        <span id="contador-carrinho" class="loja-contador">0</span>
+      </a>
+    </section>
+
+    <div class="loja-corpo">
+      <aside class="loja-categorias" aria-label="Categorias">
+        <h2>Categorias</h2>
+        <ul>
+          <li><strong>LIVROS</strong><span>Mais vendidos, Infantil, Negócios...</span></li>
+          <li><strong>MÚSICA</strong><span>Novos lançamentos, Mais vendidos, Rap, Pop...</span></li>
+          <li><strong>VÍDEO</strong><span>DVDs, Mais vendidos, Novos lançamentos...</span></li>
+          <li><strong>ELETRÓNICOS</strong><span>TVs, Câmaras, Computadores...</span></li>
+          <li><strong>BRINQUEDOS</strong><span>Puzzles, Figuras de ação, Brinquedos de bebé...</span></li>
+          <li><strong>OUTROS</strong><span>Vestuário, Decoração...</span></li>
+        </ul>
+      </aside>
+
+      <section class="loja-produtos">
+        <p class="loja-instrucao">Seleciona os produtos que desejas adicionar à tua compra. Assim que terminares clica no carrinho acima (Nenhuma real transação será feita)</p>
+
+        <div class="loja-grelha">
+          <article class="produto"><img src="img/patins.png" alt="Patins"><button class="btn-adicionar" type="button">Adicionar</button></article>
+          <article class="produto"><img src="img/urso.png" alt="Urso"><button class="btn-adicionar" type="button">Adicionar</button></article>
+          <article class="produto"><img src="img/tinta.png" alt="Tinta"><button class="btn-adicionar" type="button">Adicionar</button></article>
+          <article class="produto"><img src="img/oculos.png" alt="Óculos"><button class="btn-adicionar" type="button">Adicionar</button></article>
+          <article class="produto"><img src="img/camara.png" alt="Câmara"><button class="btn-adicionar" type="button">Adicionar</button></article>
+          <article class="produto"><img src="img/cd.webp" alt="CD"><button class="btn-adicionar" type="button">Adicionar</button></article>
+        </div>
+      </section>
+    </div>
+
+    <footer class="loja-rodape">
+      <a href="#">Contacte-nos</a>
+    </footer>
+  </main>
+  <script src="js/interacoes.js"></script>
+</body>
+</html>

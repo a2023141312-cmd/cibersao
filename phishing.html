@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cibersão — Phishing</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-chat">
+  <main class="chat-wrapper">
+    <a href="situacoes.html" class="chat-fechar" aria-label="Sair para o menu principal">
+      <img src="img/sair.png" alt="Sair">
+    </a>
+
+    <div class="chat-app">
+      <header class="chat-topo">
+        <nav class="chat-ferramentas" aria-label="Ferramentas do chat">
+          <div><img src="img/adicionar.webp" alt=""><span>Adicionar</span></div>
+          <div><img src="img/ficheiros.webp" alt=""><span>Ficheiros</span></div>
+          <div><img src="img/voz.png" alt=""><span>Voz</span></div>
+          <div><img src="img/atividades.webp" alt=""><span>Actividades</span></div>
+          <div><img src="img/jogos.webp" alt=""><span>Jogos</span></div>
+        </nav>
+        <div class="chat-logo">
+          <span>Chitchatroom</span>
+          <img src="img/chitchatroom.webp" alt="">
+        </div>
+      </header>
+
+      <div class="chat-corpo">
+        <div class="chat-conversa">
+          <article class="msg-recebida">
+            <p class="msg-cabeca">Para: User123465</p>
+            <p class="msg-conteudo"><strong>User123465:</strong> Foi registada uma compra no valor de 750,00 EUR, confirme o pagamento no seguinte link:
+              <a href="link-suspeito.html" class="link-suspeito">www.banc.xllv</a>
+            </p>
+          </article>
+
+          <article class="msg-resposta">
+            <div class="msg-barra">
+              <span><img src="img/letra.webp" alt=""></span>
+              <span><img src="img/emoji.webp" alt="">▾</span>
+              <span class="etiquetado"><img src="img/voiceclip.webp" alt="">Voice clip</span>
+              <span class="etiquetado"><img src="img/bg.png" alt="">Backgrounds</span>
+            </div>
+            <p class="msg-texto" id="texto-resposta">Clica no link para averiguar a situação</p>
+            <button type="button" class="msg-enviar" disabled>Enviar</button>
+          </article>
+        </div>
+
+        <aside class="chat-avatares">
+          <div class="avatar"><div class="avatar-caixa"></div><span>User123465</span></div>
+          <div class="avatar"><div class="avatar-caixa"></div><span>Tu</span></div>
+        </aside>
+      </div>
+
+      <footer class="chat-rodape">
+        <marquee behavior="scroll" direction="left" scrollamount="4">
+          <strong>DICA:</strong> Sempre que quiseres voltar ao menu principal clica no X, no canto superior da tela
+        </marquee>
+      </footer>
+    </div>
+  </main>
+  <script src="js/interacoes.js"></script>
+</body>
+</html>

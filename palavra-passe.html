@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cibersão — Palavra-passe</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-tikokok">
+  <main class="tikokok-app">
+    <header class="barra-browser">
+      <a href="situacoes.html" class="btn-seta" aria-label="Voltar"><img src="img/seta.png" alt=""></a>
+      <div class="url"><span class="cadeado">🔒</span>https://tikokok.com/criarconta<span class="favorito">☆</span></div>
+      <a href="situacoes.html" class="btn-fechar" aria-label="Sair"><img src="img/sair.png" alt=""></a>
+    </header>
+
+    <section class="tikokok-corpo">
+      <aside class="nota-lateral">
+        <header class="barra-nota">
+          <img src="img/nota.png" alt="" class="icone-janela-img">
+          Nova nota
+        </header>
+        <p>Entraste numa nova rede social e precisas criar uma conta. Será que sabes como escolher uma palavra-passe segura? Clica no botão e testa</p>
+      </aside>
+
+      <div class="tikokok-centro">
+        <img src="img/tikokok.png" alt="Tikokok" class="logo-tikokok">
+
+        <form class="form-registo" onsubmit="event.preventDefault(); window.location.href='escolha.html';">
+          <h2>Criar nova conta</h2>
+
+          <label for="user-tk">Nome de utilizador</label>
+          <input id="user-tk" type="text" value="" data-texto="Guest12200" readonly autocomplete="off">
+
+          <label for="email-tk">Endereço de e-mail</label>
+          <input id="email-tk" type="email" value="" data-texto="guest12200@yahhoot.com" readonly autocomplete="off">
+
+          <div class="linha-palavra">
+            <label for="pass-tk">Palavra-passe</label>
+            <button type="submit" id="pass-tk" class="botao-tikokok">Criar palavra-passe</button>
+          </div>
+        </form>
+      </div>
+
+      <footer class="rodape-tikokok">
+        <a href="#">Sobre nós</a>
+        <a href="#">Contactos</a>
+        <a href="#">Blog</a>
+        <a href="#">Ajuda</a>
+        <a href="#">Privacidade</a>
+      </footer>
+    </section>
+  </main>
+  <script src="js/interacoes.js"></script>
+</body>
+</html>
