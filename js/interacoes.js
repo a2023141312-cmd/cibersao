@@ -12,32 +12,72 @@ document.addEventListener('DOMContentLoaded', () => {
   iniciarP16Tabs();
 });
 
-/* ---------- P3: animação das mensagens no texto ---------- */
+/* ---------- P3: typewriting nas mensagens ---------- */
 function iniciarP3() {
   const msgTexto = document.querySelector('.msg-recebida .msg-conteudo');
   const textoResp = document.getElementById('texto-resposta');
   if (!msgTexto && !textoResp) return;
 
-  if (msgTexto) {
-    msgTexto.style.opacity = '0';
-    msgTexto.style.transition = 'opacity .6s ease, transform .6s ease';
-    msgTexto.style.transform = 'translateY(-6px)';
-    setTimeout(() => {
-      msgTexto.style.opacity = '1';
-      msgTexto.style.transform = 'translateY(0)';
-    }, 400);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const textoOriginal1 = msgTexto ? msgTexto.innerHTML : '';
+  const textoOriginal2 = textoResp ? textoResp.textContent : '';
+
+  if (msgTexto) msgTexto.innerHTML = '';
+  if (textoResp) textoResp.textContent = '';
+
+  function escreverTexto(elemento, texto, velocidade, callback) {
+    let i = 0;
+    function passo() {
+      if (i <= texto.length) {
+        elemento.textContent = texto.slice(0, i);
+        i++;
+        setTimeout(passo, velocidade);
+      } else if (callback) {
+        callback();
+      }
+    }
+    passo();
   }
 
-  if (textoResp) {
-    textoResp.style.opacity = '0';
-    textoResp.style.transition = 'opacity .6s ease';
-    const original = textoResp.textContent;
-    textoResp.textContent = '';
-    setTimeout(() => {
-      textoResp.textContent = original;
-      textoResp.style.opacity = '1';
-    }, 1400);
+  // A mensagem recebida tem HTML (<strong>, <a>) — escrevemos o texto completo do <p> que já está no HTML.
+  // Para simplificar, fazemos typewriting no texto completo, mas preservando os elementos no fim.
+  function escreverHTML(container, html, velocidade, callback) {
+    // Solução robusta: criar um nó temporário e revelar letra a letra o texto, mantendo as tags.
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    container.innerHTML = '';
+
+    const textoTotal = temp.textContent;
+    let idx = 0;
+
+    function passo() {
+      if (idx <= textoTotal.length) {
+        container.textContent = textoTotal.slice(0, idx);
+        idx++;
+        setTimeout(passo, velocidade);
+      } else {
+        // No fim, restaurar o HTML original (com <strong> e <a>)
+        container.innerHTML = html;
+        if (callback) callback();
+      }
+    }
+    passo();
   }
+
+  setTimeout(() => {
+    if (msgTexto) {
+      escreverHTML(msgTexto, textoOriginal1, 20, () => {
+        if (textoResp) {
+          setTimeout(() => {
+            escreverTexto(textoResp, textoOriginal2, 25);
+          }, 500);
+        }
+      });
+    } else if (textoResp) {
+      escreverTexto(textoResp, textoOriginal2, 25);
+    }
+  }, 400);
 }
 
 /* ---------- P4: esqueci-me da palavra-passe ---------- */
@@ -63,11 +103,9 @@ function iniciarP7() {
 
   const adicionados = new Set();
 
-  document.querySelectorAll('.btn-adicionar').forEach(btn => {
+  document.querySelectorAll('.btn-adicionar').forEach((btn, index) => {
     btn.addEventListener('click', () => {
-      const produto = btn.closest('.produto');
-      const id = produto ? (produto.dataset.id || produto.querySelector('img')?.src) : btn;
-      const chave = typeof id === 'string' ? id : String(Array.from(document.querySelectorAll('.btn-adicionar')).indexOf(btn));
+      const chave = index;
 
       if (adicionados.has(chave)) {
         adicionados.delete(chave);
@@ -83,10 +121,7 @@ function iniciarP7() {
     });
   });
 
-  // O carrinho está sempre clicável (avança para finalizar.html).
-  if (carrinho) {
-    carrinho.style.pointerEvents = 'auto';
-  }
+  if (carrinho) carrinho.style.pointerEvents = 'auto';
 }
 
 /* ---------- P8: ativa "Encomendar" com a checkbox ---------- */
@@ -123,42 +158,27 @@ function iniciarP10() {
     },
     {
       texto: 'Um site seguro mostra sempre um selo ao lado do URL, como um cadeado ou um escudo. Este site não tem nenhum.',
-      anchor: '#url-p10',
-      offsetX: -140,
-      seta: 'baixo',
-      margemAcima: 6
+      anchor: '#url-p10', offsetX: -140, seta: 'baixo', margemAcima: 6
     },
     {
       texto: 'O link começa por "http" em vez de "https". O "S" significa Segurança — uma camada extra de encriptação que protege os dados.',
-      anchor: '#url-p10',
-      offsetX: -40,
-      seta: 'baixo',
-      margemAcima: 6
+      anchor: '#url-p10', offsetX: -40, seta: 'baixo', margemAcima: 6
     },
     {
       texto: 'O URL tem dois problemas: o nome imita "amazon" mas escreve "amozonite" (erro de escrita), e a extensão é ".xlv" em vez de ".com". Desconfia de nomes parecidos e extensões invulgares.',
-      anchor: '#url-p10',
-      offsetX: 60,
-      seta: 'baixo',
-      margemAcima: 6
+      anchor: '#url-p10', offsetX: 60, seta: 'baixo', margemAcima: 6
     },
     {
       texto: 'Falhas de design: o botão "Adicionar" está desalinhado em relação ao produto e aos restantes botões.',
-      anchor: '.loja-grelha .produto:nth-of-type(2) .btn-adicionar',
-      seta: 'cima',
-      margemAbaixo: 12
+      anchor: '.loja-grelha .produto:nth-of-type(2) .btn-adicionar', seta: 'cima', margemAbaixo: 12
     },
     {
       texto: 'Mais um desalinhamento: este botão "Adicionar" também está torto. Um site legítimo teria um layout consistente.',
-      anchor: '.loja-grelha .produto:nth-of-type(4) .btn-adicionar',
-      seta: 'cima',
-      margemAbaixo: 12
+      anchor: '.loja-grelha .produto:nth-of-type(4) .btn-adicionar', seta: 'cima', margemAbaixo: 12
     },
     {
       texto: 'Falta informação de contacto: não há telefone, e-mail nem morada. Um site legítimo teria sempre estes dados disponíveis.',
-      anchor: '.loja-rodape-vazio',
-      seta: 'baixo',
-      margemAcima: 12
+      anchor: '.loja-rodape-vazio', seta: 'baixo', margemAcima: 12
     },
     {
       texto: 'Mantém-te seguro. Se sentes que algo parece errado, suspeita!',
@@ -166,8 +186,7 @@ function iniciarP10() {
     },
     {
       texto: 'Chegaste ao fim! Clica no X para voltares ao menu principal.',
-      anchor: null,
-      ultimo: true
+      anchor: null, ultimo: true
     }
   ];
 
@@ -184,12 +203,7 @@ function iniciarP10() {
   function posicionar() {
     const passo = passos[atual];
     texto.textContent = passo.texto;
-
-    if (passo.ultimo) {
-      btnProximo.hidden = true;
-    } else {
-      btnProximo.hidden = false;
-    }
+    btnProximo.hidden = !!passo.ultimo;
 
     if (passo.anchor) {
       const el = document.querySelector(passo.anchor);
@@ -287,7 +301,10 @@ function iniciarP12() {
     const marcadas = [...form.querySelectorAll('input[type="checkbox"]:checked')]
       .map(cb => cb.value);
 
-    if (marcadas.length === 0) return;
+    if (marcadas.length === 0) {
+      alert('Seleciona pelo menos uma opção.');
+      return;
+    }
 
     const todasCorretasMarcadas = [...corretas].every(v => marcadas.includes(v));
     const temErradas = marcadas.some(v => !corretas.has(v));
@@ -299,10 +316,9 @@ function iniciarP12() {
     }
   });
 
-  // Botão "Concluir" invisível sobre a imagem (P12 nova)
-  const btnInvisivel = document.querySelector('.p12-btn-concluir');
-  if (btnInvisivel) {
-    btnInvisivel.addEventListener('click', (e) => {
+  const btnConcluir = document.querySelector('.p12-concluir');
+  if (btnConcluir) {
+    btnConcluir.addEventListener('click', (e) => {
       e.preventDefault();
       form.requestSubmit();
     });
