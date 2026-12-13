@@ -887,43 +887,58 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 /* ============================================================
-   P10 — Pop-ups
+   P10 — Pop-ups (sem scroll, alinhados)
    ============================================================ */
+.pagina-loja .loja-app {
+  height: 100vh;
+  overflow: hidden;
+}
 .loja-carrinho-vazio {
-  font-size: 2rem; padding: .25rem .5rem; opacity: .6;
+  font-size: 2rem;
+  padding: .25rem .5rem;
+  opacity: .6;
 }
 .loja-rodape-vazio { min-height: 20px; }
+
 .popup-p10 {
   position: fixed;
   background: var(--claro-amarelo);
   border: 3px solid var(--azul-escuro);
   border-radius: 8px;
-  padding: 1rem 1.2rem;
-  max-width: 360px;
-  min-width: 240px;
+  padding: .9rem 1.1rem;
+  max-width: 340px;
+  min-width: 220px;
   box-shadow: 0 12px 30px rgba(72, 67, 64, 0.35);
   z-index: 50;
   transition: top .35s ease, left .35s ease;
-  top: 40%; left: 40%;
+  top: 40%;
+  left: 40%;
 }
 .popup-p10-texto {
-  margin: 0 0 .9rem;
+  margin: 0 0 .8rem;
   font-family: var(--fonte-corpo);
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--acinzentado);
   line-height: 1.5;
 }
 .popup-p10-botoes {
-  display: flex; justify-content: flex-end; align-items: center; gap: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
 }
 .popup-p10-btn {
-  background: var(--azul-escuro); color: var(--claro-amarelo);
+  background: var(--azul-escuro);
+  color: var(--claro-amarelo);
   border: 2px solid var(--azul-medio);
   font-family: var(--fonte-corpo);
-  padding: .4rem 1.1rem; cursor: pointer;
+  padding: .35rem 1rem;
+  cursor: pointer;
 }
 .popup-p10-seta {
-  position: absolute; width: 0; height: 0;
+  position: absolute;
+  width: 0;
+  height: 0;
   border-style: solid;
   filter: drop-shadow(0 0 2px rgba(72, 67, 64, 0.4));
 }
