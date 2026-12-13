@@ -153,31 +153,27 @@ function iniciarP10() {
 
   const passos = [
     {
-      texto: 'Muitos browsers atuais identificam automaticamente quando um site é inseguro, emitindo um aviso. No entanto, isto não é 100% garantido — por isso é sempre melhor ter as seguintes informações em mente.',
+      texto: 'Muitos browsers atuais identificam automaticamente quando um site é inseguro, emitindo um aviso, no entanto, isto não é 100% garantido, portanto, é sempre melhor termos as seguintes informações em mente.',
       anchor: null
     },
     {
-      texto: 'Um site seguro mostra sempre um selo ao lado do URL, como um cadeado ou um escudo. Este site não tem nenhum.',
+      texto: 'Aqui está a faltar algo. Um site seguro apresenta sempre um selo que comprova essa fidedignidade. Ao lado do link encontrarás um ícone de um cadeado, ou até de um escudo, indicando que o site é seguro.',
       anchor: '#url-p10', offsetX: -140, seta: 'baixo', margemAcima: 6
     },
     {
-      texto: 'O link começa por "http" em vez de "https". O "S" significa Segurança — uma camada extra de encriptação que protege os dados.',
+      texto: 'O próprio link pode falar muito no caso de um site com vulnerabilidades. Procura sempre estar em websites que apresentem "https" em seus urls, em vez de apenas "http". Os primeiros apresentam uma camada extra de encriptação, o que garante que os nossos dados são mantidos privados e seguros. Lembra-te, "S" de "Segurança".',
       anchor: '#url-p10', offsetX: -40, seta: 'baixo', margemAcima: 6
     },
     {
-      texto: 'O URL tem dois problemas: o nome imita "amazon" mas escreve "amozonite" (erro de escrita), e a extensão é ".xlv" em vez de ".com". Desconfia de nomes parecidos e extensões invulgares.',
+      texto: 'O link apresenta um formato incomum que não estás habituado a ver? Suspeita! Averigua se o nome do website e o nome apresentado no link correspondem, se há outros pequenos erros na escrita.',
       anchor: '#url-p10', offsetX: 60, seta: 'baixo', margemAcima: 6
     },
     {
-      texto: 'Falhas de design: o botão "Adicionar" está desalinhado em relação ao produto e aos restantes botões.',
-      anchor: '.loja-grelha .produto:nth-of-type(2) .btn-adicionar', seta: 'cima', margemAbaixo: 12
+      texto: 'O site tem uma aparência pouco profissional? Ou com óbvias falhas de design? Isso também pode ser um sinal, e não apenas um descuido do designer contratado.',
+      anchor: '.loja-grelha', seta: 'cima', margemAbaixo: 12
     },
     {
-      texto: 'Mais um desalinhamento: este botão "Adicionar" também está torto. Um site legítimo teria um layout consistente.',
-      anchor: '.loja-grelha .produto:nth-of-type(4) .btn-adicionar', seta: 'cima', margemAbaixo: 12
-    },
-    {
-      texto: 'Falta informação de contacto: não há telefone, e-mail nem morada. Um site legítimo teria sempre estes dados disponíveis.',
+      texto: 'Procura a existência de informações de contacto. Muitas vezes, esse tipo de sites omitem sua localização ou números de telefone.',
       anchor: '.loja-rodape-vazio', seta: 'baixo', margemAcima: 12
     },
     {
@@ -185,8 +181,9 @@ function iniciarP10() {
       anchor: null
     },
     {
-      texto: 'Chegaste ao fim! Clica no X para voltares ao menu principal.',
-      anchor: null, ultimo: true
+      texto: 'Clica no X para voltares ao ecrã inicial.',
+      anchor: null,
+      ultimo: true
     }
   ];
 
@@ -252,7 +249,6 @@ function iniciarP10() {
 
   setTimeout(posicionar, 50);
 }
-
 /* ---------- P11: typewriting nos campos ---------- */
 function iniciarP11Typing() {
   const user = document.getElementById('user-tk');
