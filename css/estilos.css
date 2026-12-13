@@ -63,8 +63,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   flex-shrink: 0;
   text-decoration: none;
   border-radius: 50%;
@@ -75,8 +75,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .btn-seta:hover { background: rgba(255, 252, 242, 0.2); }
 .btn-seta img {
-  width: 32px; height: 32px; object-fit: contain;
-  display: block; image-rendering: pixelated;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+  image-rendering: pixelated;
 }
 .barra-browser .url {
   flex: 1 1 auto; min-width: 0;
@@ -100,17 +103,26 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   pointer-events: none;
 }
 .btn-fechar {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; flex-shrink: 0;
-  text-decoration: none; border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  text-decoration: none;
+  border-radius: 50%;
   background: var(--azul-claro);
   transition: background .15s;
-  border: none; cursor: pointer;
+  border: none;
+  cursor: pointer;
 }
 .btn-fechar:hover { background: var(--azul-escuro); }
 .btn-fechar img {
-  width: 32px; height: 32px; object-fit: contain;
-  display: block; image-rendering: pixelated;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+  image-rendering: pixelated;
 }
 
 /* Ícones genéricos */
@@ -849,8 +861,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-radius: 6px 6px 0 0;
 }
 .barra-nota img {
-  width: 28px; height: 28px;
-  object-fit: contain; image-rendering: pixelated; display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
 }
 .nota-lateral p { padding: .85rem 1rem .4rem; margin: 0; }
 .tikokok-centro {
