@@ -262,31 +262,48 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   display: flex; align-items: flex-start; justify-content: center;
 }
 .chat-wrapper {
-  position: relative; width: 100%;
+  position: relative;
+  width: 100%;
   min-height: 100vh;
+  max-height: 100vh;
   background: var(--azul-claro);
-  padding: 1.5rem 1rem 4rem;
-  display: flex; flex-direction: column;
+  padding: 1.5rem 1rem 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 .chat-fechar {
-  position: absolute; top: 1rem; right: 1.25rem;
-  width: 48px; height: 48px;
-  display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 50%;
-  background: var(--azul-medio);
-  text-decoration: none; z-index: 5;
-  transition: background .15s; overflow: hidden;
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  text-decoration: none;
+  z-index: 5;
+  border: none;
+  cursor: pointer;
 }
-.chat-fechar:hover { background: var(--azul-escuro); }
+.chat-fechar:hover { filter: brightness(1.1); }
 .chat-fechar img {
-  width: 100%; height: 100%;
-  object-fit: contain; image-rendering: pixelated;
-  display: block; padding: 6px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
 }
 .chat-app {
-  position: relative; flex: 1;
-  display: flex; flex-direction: column;
-  gap: 1rem; padding-top: 3rem;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 3rem;
+  min-height: 0;
+  overflow-y: auto;
 }
 .chat-topo {
   display: flex; justify-content: space-between; align-items: center;
@@ -374,12 +391,18 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border: 1px solid var(--azul-escuro);
 }
 .chat-rodape {
-  padding: .4rem 1rem; text-align: center;
-  font-family: var(--fonte-sub); font-size: 1.05rem;
+  position: sticky;
+  bottom: 0;
+  padding: .5rem 1rem;
+  text-align: center;
+  font-family: var(--fonte-sub);
+  font-size: 1.05rem;
   color: var(--azul-escuro);
   background: var(--azul-claro);
   border-top: 2px solid var(--azul-medio);
-  margin-top: 0; min-height: 36px;
+  margin-top: auto;
+  min-height: 40px;
+  z-index: 4;
 }
 .chat-rodape marquee { width: 100%; }
 .chat-rodape strong { letter-spacing: 1px; }
