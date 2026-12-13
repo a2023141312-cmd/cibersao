@@ -247,12 +247,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   width: 100%; height: auto; display: block;
   filter: drop-shadow(0 10px 24px rgba(72, 67, 64, 0.35));
 }
-.janela-paint-img .cibersao-gif {
-  position: absolute;
-  top: 18.61%; left: 10.21%;
-  width: 58.44%; height: 56.57%;
-  object-fit: contain; pointer-events: none;
-}
 .paint-fallback {
   background: var(--claro-amarelo);
   border: 3px solid var(--azul-escuro);
