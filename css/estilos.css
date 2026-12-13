@@ -885,7 +885,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .checkout-corpo .botao-erro.desativado {
   opacity: .55; pointer-events: none;
 }
-
+.pagina-loja.pagina-p8 .loja-logo {
+  color: var(--claro-amarelo);
+}
 /* ============================================================
    P10 — Pop-ups (sem scroll, alinhados)
    ============================================================ */
@@ -967,108 +969,151 @@ a:focus-visible, button:focus-visible, input:focus-visible {
    P11 — Tikokok
    ============================================================ */
 .pagina-tikokok {
-  background: var(--claro-amarelo); padding: 0; min-height: 100vh;
+  background: var(--claro-amarelo);
+  padding: 0;
+  min-height: 100vh;
 }
 .tikokok-app {
-  min-height: 100vh; display: flex; flex-direction: column;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--claro-amarelo);
 }
 .tikokok-corpo {
-  flex: 1; position: relative;
-  padding: 3rem 2rem 8rem;
-  display: flex; flex-direction: column;
+  flex: 1;
+  position: relative;
+  padding: 3rem 2rem 9rem;
+  display: flex;
+  flex-direction: column;
 }
 .nota-lateral {
-  position: absolute; top: 2.5rem; left: 3rem;
+  position: absolute;
+  top: 2.5rem;
+  left: 3rem;
   width: 320px;
-  background: var(--azul-escuro); color: var(--claro-amarelo);
-  border-radius: 6px; padding: 0 0 1rem 0;
-  font-family: var(--fonte-corpo); font-size: 1.05rem;
+  background: var(--azul-escuro);
+  color: var(--claro-amarelo);
+  border-radius: 6px;
+  padding: 0 0 1rem 0;
+  font-family: var(--fonte-corpo);
+  font-size: 1.05rem;
   line-height: 1.45;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
   filter: drop-shadow(4px 4px 0 rgba(72, 67, 64, 0.15));
 }
 .barra-nota {
-  background: var(--azul-medio); color: var(--claro-amarelo);
+  background: var(--azul-medio);
+  color: var(--claro-amarelo);
   padding: .5rem .85rem;
-  font-family: var(--fonte-sub); font-size: 1.35rem;
-  display: flex; align-items: center; gap: .5rem;
+  font-family: var(--fonte-sub);
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
   border-radius: 6px 6px 0 0;
 }
 .barra-nota img {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
   image-rendering: pixelated;
   display: block;
 }
 .nota-lateral p { padding: .85rem 1rem .4rem; margin: 0; }
 .tikokok-centro {
-  display: flex; flex-direction: column; align-items: center;
-  margin: 0 auto 0 30%;
-  max-width: 720px; width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto 0 38%;
+  max-width: 720px;
+  width: 100%;
 }
 .logo-tikokok {
-  height: clamp(90px, 12vw, 130px); width: auto;
-  display: block; margin: 0 0 1rem;
+  height: clamp(90px, 12vw, 130px);
+  width: auto;
+  display: block;
+  margin: 0 0 1rem;
 }
 .form-registo {
   background: var(--azul-claro);
   border: 2px solid var(--azul-escuro);
   border-radius: 4px;
   padding: 1.5rem 2rem 1.75rem;
-  width: 100%; max-width: 640px;
-  display: flex; flex-direction: column; gap: .5rem;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
   position: relative;
   box-shadow: 4px 4px 0 rgba(72, 67, 64, 0.08);
 }
 .form-registo::before {
-  content: ""; position: absolute;
-  top: -14px; left: 50%; transform: translateX(-50%);
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 0; height: 0;
   border-left: 14px solid transparent;
   border-right: 14px solid transparent;
   border-bottom: 14px solid var(--azul-escuro);
 }
 .form-registo::after {
-  content: ""; position: absolute;
-  top: -10px; left: 50%; transform: translateX(-50%);
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 0; height: 0;
   border-left: 10px solid transparent;
   border-right: 10px solid transparent;
   border-bottom: 10px solid var(--azul-claro);
 }
 .form-registo h2 {
-  font-family: var(--fonte-sub); font-size: 2rem;
-  margin: 0 0 .75rem; color: var(--acinzentado);
+  font-family: var(--fonte-sub);
+  font-size: 2rem;
+  margin: 0 0 .75rem;
+  color: var(--acinzentado);
   letter-spacing: 1px;
 }
 .form-registo > label {
-  font-family: var(--fonte-corpo); font-size: 1rem;
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
   color: var(--acinzentado);
-  margin-bottom: -1.9rem; margin-left: 1.2rem;
-  align-self: flex-start; z-index: 1;
+  margin-bottom: -1.9rem;
+  margin-left: 1.2rem;
+  align-self: flex-start;
+  z-index: 1;
 }
 .form-registo > input {
   padding: .4rem .6rem;
   border: 2px solid var(--azul-escuro);
   background: var(--claro-amarelo);
-  font-family: var(--fonte-corpo); font-size: .95rem;
+  font-family: var(--fonte-corpo);
+  font-size: .95rem;
   margin-left: 12rem;
   max-width: calc(100% - 12rem);
 }
 .linha-palavra {
-  display: flex; align-items: center; gap: 1rem;
-  margin-top: .75rem; margin-left: 4.5rem; flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: .75rem;
+  margin-left: 4.5rem;
+  flex-wrap: wrap;
 }
 .linha-palavra label {
-  font-family: var(--fonte-corpo); font-size: 1rem; color: var(--acinzentado);
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  color: var(--acinzentado);
 }
 .botao-tikokok {
-  background: var(--azul-medio); color: var(--claro-amarelo);
+  background: var(--azul-medio);
+  color: var(--claro-amarelo);
   border: 2px solid var(--azul-escuro);
   padding: .35rem 1rem;
-  font-family: var(--fonte-corpo); font-size: .95rem;
+  font-family: var(--fonte-corpo);
+  font-size: .95rem;
   cursor: pointer;
   box-shadow: 2px 2px 0 rgba(72, 67, 64, 0.15);
   transition: transform .1s;
@@ -1078,23 +1123,27 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .rodape-tikokok {
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  display: flex; gap: 0; flex-wrap: wrap;
-  padding: 1.2rem 3rem;
   background: var(--azul-medio);
   border-top: 2px solid var(--azul-escuro);
+  padding: 1rem 3rem;
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
 }
 .rodape-tikokok a {
-  background: var(--azul-escuro); color: var(--claro-amarelo);
+  background: var(--azul-escuro);
+  color: var(--claro-amarelo);
   padding: .45rem 1.4rem;
   text-decoration: none;
   border: 2px solid var(--claro-amarelo);
-  font-family: var(--fonte-corpo); font-size: 1rem;
-  margin-right: 4px; margin-bottom: 4px;
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  margin-right: 4px;
+  margin-bottom: 4px;
 }
 .rodape-tikokok a:first-child { border-radius: 4px 0 0 4px; }
 .rodape-tikokok a:last-child { border-radius: 0 4px 4px 0; }
 .rodape-tikokok a:hover { background: var(--azul-escuro); filter: brightness(1.15); }
-
 /* ============================================================
    P12 — Documentos (imagem + 12 itens + botão imagem)
    Imagem: documentosinterface.png (1280×703)
@@ -1295,15 +1344,28 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .sobre-fechar {
   position: fixed;
-  top: 1rem; right: 1rem;
+  top: 1rem;
+  right: 1rem;
   z-index: 30;
-  width: 48px; height: 48px;
-  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
   background: var(--azul-medio);
   text-decoration: none;
   transition: background .15s;
   overflow: hidden;
+}
+.sobre-fechar:hover { background: var(--azul-escuro); }
+.sobre-fechar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  padding: 6px;
+  display: block;
 }
 .sobre-fechar:hover { background: var(--azul-escuro); }
 .sobre-fechar img {
