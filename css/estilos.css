@@ -450,54 +450,67 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .banco-corpo { padding: 1.5rem 2rem 2rem; flex: 1; }
 .banco-instrucao {
-  font-family: var(--fonte-corpo); font-size: 1.2rem;
-  margin: 0 0 2rem; color: var(--acinzentado);
+  font-family: var(--fonte-corpo);
+  font-size: 1.2rem;
+  margin: 0 0 2rem;
+  color: var(--acinzentado);
+  max-width: none;
+  line-height: 1.5;
 }
 .form-login { max-width: 620px; }
 .form-login h2 {
-  font-family: var(--fonte-sub); font-size: 2.6rem;
-  letter-spacing: 2px; margin: 0 0 1.5rem;
-  color: var(--acinzentado); font-weight: normal;
+  font-family: var(--fonte-sub);
+  font-size: 2.6rem;
+  letter-spacing: 2px;
+  margin: 0 0 1.5rem;
+  color: var(--acinzentado);
+  font-weight: normal;
 }
 .form-login label {
   display: block;
-  font-family: var(--fonte-corpo); font-size: 1.15rem;
+  font-family: var(--fonte-corpo);
+  font-size: 1.15rem;
   margin-bottom: .35rem;
 }
 .form-login input,
 .linha-password input {
-  width: 100%; max-width: 400px;
-  padding: .5rem .7rem;
-  background: var(--azul-medio); color: var(--claro-amarelo);
-  border: 2px solid var(--azul-medio);
-  font-family: var(--fonte-corpo); font-size: 1rem;
-  margin-bottom: 1.25rem; box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 400px;
+  min-width: 0;
+  margin-bottom: 0;
 }
 .linha-password {
-  display: flex; align-items: flex-start; gap: 1rem; flex-wrap: wrap;
-}
-.linha-password input {
-  flex: 0 0 auto; width: 100%; max-width: 400px; margin-bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 .btn-entrar {
   display: inline-block;
-  background: var(--azul-escuro); color: var(--claro-amarelo);
+  background: var(--azul-escuro);
+  color: var(--claro-amarelo);
   padding: .55rem 1.6rem;
   border: 2px solid var(--azul-medio);
-  font-family: var(--fonte-corpo); font-size: 1.1rem;
-  text-decoration: none; cursor: pointer;
+  font-family: var(--fonte-corpo);
+  font-size: 1.1rem;
+  text-decoration: none;
+  cursor: pointer;
   box-shadow: 2px 2px 0 rgba(72, 67, 64, 0.2);
   transition: opacity .15s;
 }
-.btn-entrar.desativado { opacity: .55; pointer-events: none; }
 .btn-link {
-  display: inline-block; background: none; border: none;
-  padding: 0; margin-top: .75rem;
-  text-decoration: underline; color: var(--acinzentado);
-  font-family: var(--fonte-corpo); font-size: 1.05rem;
+  display: inline-block;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: .75rem;
+  text-decoration: underline;
+  color: var(--acinzentado);
+  font-family: var(--fonte-corpo);
+  font-size: 1.05rem;
   cursor: pointer;
 }
-
 /* ============================================================
    Ecrãs de erro (P5 / P9 / P13 / P14)
    ============================================================ */
