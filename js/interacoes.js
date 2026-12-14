@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   iniciarP3();
   iniciarP4();
   iniciarP7();
+  iniciarP7Categorias();
   iniciarP8();
   iniciarP10();
   iniciarP11Typing();
@@ -153,6 +154,13 @@ function iniciarP8() {
       btn.setAttribute('aria-disabled', 'true');
       btn.setAttribute('tabindex', '-1');
     }
+  });
+}
+// P7 — categorias retráteis em mobile
+const cat = document.querySelector('.loja-categorias h2');
+if (cat) {
+  cat.addEventListener('click', () => {
+    cat.parentElement.classList.toggle('aberta');
   });
 }
 
@@ -357,5 +365,14 @@ function iniciarP16Tabs() {
         botao.setAttribute('aria-expanded', 'true');
       }
     });
+  });
+}
+/* ---------- P7: categorias retráteis (acordeão) em mobile ---------- */
+function iniciarP7Categorias() {
+  const titulo = document.querySelector('.loja-categorias h2');
+  if (!titulo) return;
+
+  titulo.addEventListener('click', () => {
+    titulo.parentElement.classList.toggle('aberta');
   });
 }
