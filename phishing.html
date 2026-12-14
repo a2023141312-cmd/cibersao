@@ -8,8 +8,8 @@
 </head>
 <body class="pagina-chat">
   <main class="chat-wrapper">
-    <a href="situacoes.html" class="chat-fechar" aria-label="Sair para o menu principal">
-      <img src="img/sair.png" alt="Sair">
+    <a href="situacoes.html" class="chat-fechar" aria-label="Sair">
+      <img src="img/sair.png" alt="">
     </a>
 
     <div class="chat-app">
@@ -29,18 +29,24 @@
 
       <div class="chat-corpo">
         <div class="chat-conversa">
-        <article class="msg-recebida">
-  <p class="msg-cabeca">Para: User123465</p>
-  <p class="msg-conteudo"><strong>User123465:</strong> Foi registada uma compra no valor de 750,00 EUR, confirme o pagamento no seguinte link:
-    <a href="link-suspeito.html" class="link-suspeito">www.banc.xllv</a>
-  </p>
-</article>
+          <article class="msg-recebida">
+            <p class="msg-cabeca">Para: User123465</p>
+            <p class="msg-conteudo"><strong>User123465:</strong> Foi registada uma compra no valor de 750,00 EUR, confirme o pagamento no seguinte link:
+              <a href="link-suspeito.html" class="link-suspeito">www.banc.xllv</a>
+            </p>
+          </article>
 
-<article class="msg-resposta">
-  <div class="msg-barra">…</div>
-  <p class="msg-texto" id="texto-resposta">Clica no link para averiguar a situação</p>
-  <button type="button" class="msg-enviar" disabled>Enviar</button>
-</article>
+          <article class="msg-resposta">
+            <div class="msg-barra">
+              <span class="msg-barra-tu">Tu</span>
+              <span><img src="img/letra.webp" alt=""></span>
+              <span><img src="img/emoji.webp" alt="">▾</span>
+              <span class="etiquetado"><img src="img/voiceclip.webp" alt="">Voice clip</span>
+              <span class="etiquetado"><img src="img/bg.png" alt="">Backgrounds</span>
+            </div>
+            <p class="msg-texto" id="texto-resposta">Clica no link para averiguar a situação</p>
+            <button type="button" class="msg-enviar" disabled>Enviar</button>
+          </article>
         </div>
 
         <aside class="chat-avatares">
@@ -50,10 +56,10 @@
       </div>
 
       <footer class="chat-rodape">
-  <marquee behavior="scroll" direction="left" scrollamount="10">
-    <strong>DICA:</strong> Sempre que quiseres voltar ao menu principal clica no X, no canto superior da tela
-  </marquee>
-</footer>
+        <marquee behavior="scroll" direction="left" scrollamount="10">
+          <strong>DICA:</strong> Sempre que quiseres voltar ao menu principal clica no X, no canto superior da tela
+        </marquee>
+      </footer>
     </div>
   </main>
   <script src="js/interacoes.js"></script>
