@@ -822,6 +822,10 @@ input:focus:not(:focus-visible) {
   image-rendering: pixelated;
   display: block;
 }
+.loja-carrinho.vazio {
+  opacity: .5;
+  cursor: not-allowed;
+}
 .loja-contador {
   position: absolute;
   top: -4px;
@@ -1092,20 +1096,24 @@ input:focus:not(:focus-visible) {
 .pagina-tikokok {
   background: var(--claro-amarelo);
   padding: 0;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 .tikokok-app {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   background: var(--claro-amarelo);
+  overflow: hidden;
 }
 .tikokok-corpo {
   flex: 1;
   position: relative;
-  padding: 3rem 2rem 9rem;
+  padding: 3rem 2rem 7rem;
   display: flex;
   flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
 }
 .nota-lateral {
   position: absolute;
@@ -1310,8 +1318,8 @@ input:focus:not(:focus-visible) {
 }
 /* A imagem tem os rótulos desenhados por baixo das pastas.
    As checkboxes HTML ficam por baixo dos rótulos. */
-.p12-item:nth-child(-n+6) { top: 48%; }
-.p12-item:nth-child(n+7)  { top: 74%; }
+.p12-item:nth-child(-n+6) { top: 53%; }
+.p12-item:nth-child(n+7)  { top: 79%; }
 .p12-item:nth-child(1),  .p12-item:nth-child(7)  { left: 20.0%; }
 .p12-item:nth-child(2),  .p12-item:nth-child(8)  { left: 31.7%; }
 .p12-item:nth-child(3),  .p12-item:nth-child(9)  { left: 43.4%; }
