@@ -31,7 +31,32 @@ html, body {
   font-size: 20px; line-height: 1.5;
 }
 a { color: var(--azul-escuro); }
-a:focus-visible, button:focus-visible, input:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--azul-medio);
+  outline-offset: 3px;
+}
+
+/* Remove outline azul padrão em foco de rato (só teclado) */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+input:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.btn-fechar,
+.btn-seta,
+.chat-fechar,
+.sobre-fechar,
+.p6-fechar {
+  outline: none;
+}
+.btn-fechar:focus-visible,
+.btn-seta:focus-visible,
+.chat-fechar:focus-visible,
+.sobre-fechar:focus-visible,
+.p6-fechar:focus-visible {
   outline: 3px solid var(--azul-medio);
   outline-offset: 3px;
 }
