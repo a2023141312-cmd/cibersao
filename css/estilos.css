@@ -1415,13 +1415,22 @@ input:focus:not(:focus-visible) {
 }
 .p15-btn-menu:hover { background: var(--azul-escuro); }
 /* ============================================================
-   P16 — Sobre (tabs no fundo)
+   P16 — Sobre (painéis em zig-zag, colapsáveis)
    ============================================================ */
 .pagina-sobre {
-  min-height: 100vh; padding: 0; position: relative; overflow: hidden;
+  min-height: 100vh;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
 }
 .sobre-app {
-  position: relative; min-height: 100vh; width: 100%; padding: 0;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: 4rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 .sobre-fechar {
   position: fixed;
@@ -1448,77 +1457,92 @@ input:focus:not(:focus-visible) {
   padding: 6px;
   display: block;
 }
-.sobre-fechar:hover { background: var(--azul-escuro); }
-.sobre-fechar img {
-  width: 100%; height: 100%;
-  object-fit: contain; image-rendering: pixelated;
-  padding: 6px; display: block;
-}
 .tabs {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  display: flex; flex-direction: column; gap: 0;
-  padding: 0 2rem 2rem;
-  z-index: 10;
-  pointer-events: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 .tab {
   position: relative;
-  pointer-events: auto;
-  border: 2px solid var(--claro-amarelo);
-  border-radius: 12px;
-  padding: 1rem 1.5rem 1rem;
-  margin-top: 0;
+  border: 3px solid var(--claro-amarelo);
+  border-radius: 14px;
+  padding: 2.2rem 2rem 1rem;
   color: var(--claro-amarelo);
   font-family: var(--fonte-corpo);
   font-size: 1rem;
   line-height: 1.5;
   box-shadow: 0 8px 20px rgba(72, 67, 64, 0.22);
-  transition: max-height .3s ease;
+  transition: padding .3s ease;
 }
 .tab-titulo {
-  display: flex; align-items: center; gap: .5rem;
-  background: transparent; color: inherit; border: none;
-  font-family: var(--fonte-sub); font-size: 1.35rem;
-  letter-spacing: 1px; cursor: pointer;
-  padding: 0; width: 100%; text-align: left;
-  white-space: normal;
+  position: absolute;
+  top: -1.2rem;
+  left: 1.5rem;
+  background: inherit;
+  color: var(--claro-amarelo);
+  border: 3px solid var(--claro-amarelo);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  font-family: var(--fonte-sub);
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  padding: .35rem 1.2rem;
+  white-space: nowrap;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
 }
 .tab-titulo .seta {
-  font-size: .9em; margin-left: auto;
-  transition: transform .2s; flex-shrink: 0;
+  font-size: .9em;
+  transition: transform .2s;
 }
 .tab.aberta .tab-titulo .seta { transform: rotate(180deg); }
 .tab-conteudo {
-  max-height: 0; overflow: hidden;
-  transition: max-height .35s ease, padding .35s ease, margin .35s ease;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease, padding .35s ease;
   padding: 0;
 }
-.tab.aberta .tab-conteudo { max-height: 500px; padding-top: .75rem; }
+.tab.aberta .tab-conteudo {
+  max-height: 400px;
+  padding-top: .75rem;
+}
 .tab-conteudo p { margin: 0; }
 .tab-autoria {
   background: var(--azul-escuro);
-  margin-left: 0; margin-right: 30%;
+  margin-left: 30%;
+  margin-right: 0;
+  margin-top: -3rem;
+  z-index: 4;
 }
+.tab-autoria .tab-titulo { left: auto; right: 1.5rem; }
 .tab-ambito {
   background: var(--azul-claro);
   color: var(--acinzentado);
-  margin-left: 5%; margin-right: 25%;
+  margin-left: 0;
+  margin-right: 30%;
+  margin-top: 1rem;
+  z-index: 3;
+}
+.tab-ambito .tab-titulo {
+  color: var(--azul-escuro);
   border-color: var(--azul-escuro);
 }
-.tab-ambito .tab-titulo { color: var(--azul-escuro); }
 .tab-funciona {
   background: var(--azul-medio);
-  margin-left: 10%; margin-right: 15%;
+  margin-left: 15%;
+  margin-right: 10%;
+  margin-top: 1rem;
+  z-index: 2;
 }
 .tab-sobre {
   background: var(--azul-escuro);
-  margin-left: 0; margin-right: 30%;
-}
-.tab-titulo:hover { filter: brightness(1.08); }
-.tab-titulo:focus-visible {
-  outline: 3px solid var(--claro-amarelo);
-  outline-offset: 2px;
+  margin-left: 0;
+  margin-right: 40%;
+  margin-top: 1rem;
+  z-index: 1;
 }
 
 /* ============================================================
