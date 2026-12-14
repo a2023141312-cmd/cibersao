@@ -336,6 +336,25 @@ function iniciarP16Tabs() {
       if (vaiAbrir) {
         tab.classList.add('aberta');
         botao.setAttribute('aria-expanded', 'true');
+
+/* ---------- P8: ativa "Encomendar" com a checkbox ---------- */
+function iniciarP8() {
+  const check = document.getElementById('check-aceito');
+  const btn = document.getElementById('btn-encomendar');
+  if (!check || !btn) return;
+
+  check.addEventListener('change', () => {
+    if (check.checked) {
+      btn.classList.remove('desativado');
+      btn.removeAttribute('aria-disabled');
+      btn.removeAttribute('tabindex');
+    } else {
+      btn.classList.add('desativado');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.setAttribute('tabindex', '-1');
+    }
+  });
+}
       }
     });
   });
