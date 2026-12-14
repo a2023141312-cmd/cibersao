@@ -150,18 +150,18 @@ function iniciarP10() {
       texto: 'Muitos browsers atuais identificam automaticamente quando um site é inseguro. Emitindo um aviso, no entanto, isto não é 100% garantido, portanto, é sempre melhor termos as seguintes informações em mente.',
       anchor: null
     },
-    {
-      texto: 'Aqui está a faltar algo. Um site seguro apresenta sempre um selo que comprova essa fidedignidade. Ao lado do link encontrarás um ícone de um cadeado, ou até de um escudo, indicando que o site é seguro.',
-      anchor: '#url-p10', offsetX: -140, seta: 'baixo', margemAcima: 6
-    },
-    {
-      texto: 'O próprio link pode falar muito no caso de um site com vulnerabilidades. Procura sempre estar em websites que apresentem "https" em seus urls, em vez de apenas "http". Os primeiros apresentam uma camada extra de encriptação, o que garante que os nossos dados são mantidos privados e seguros. Lembra-te, "S" de "Segurança".',
-      anchor: '#url-p10', offsetX: -40, seta: 'baixo', margemAcima: 6
-    },
-    {
-      texto: 'O link apresenta um formato incomum que não estás habituado a ver? Suspeita! Averigua se o nome do website e o nome apresentado no link correspondem, se há outros pequenos erros na escrita.',
-      anchor: '#url-p10', offsetX: 60, seta: 'baixo', margemAcima: 6
-    },
+   {
+  texto: 'Aqui está a faltar algo. Um site seguro apresenta sempre um selo que comprova essa fidedignidade. Ao lado do link encontrarás um ícone de um cadeado, ou até de um escudo, indicando que o site é seguro.',
+  anchor: '#url-p10', offsetX: -140, seta: 'cima', margemAbaixo: 8
+},
+{
+  texto: 'O próprio link pode falar muito no caso de um site com vulnerabilidades. Procura sempre estar em websites que apresentem "https" em seus urls, em vez de apenas "http". ...',
+  anchor: '#url-p10', offsetX: -40, seta: 'cima', margemAbaixo: 8
+},
+{
+  texto: 'O link apresenta um formato incomum que não estás habituado a ver? Suspeita! ...',
+  anchor: '#url-p10', offsetX: 60, seta: 'cima', margemAbaixo: 8
+},
     {
       texto: 'O site tem uma aparência pouco profissional? Ou com óbvias falhas de design? Isso também pode ser um sinal, e não apenas um descuido do designer contratado.',
       anchor: '.loja-grelha', seta: 'cima', margemAbaixo: 12
