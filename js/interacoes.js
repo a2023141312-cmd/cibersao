@@ -112,29 +112,29 @@ function iniciarP7() {
       }
 
       contador.textContent = adicionados.size;
+
+      // Atualizar estado do carrinho
+      if (adicionados.size === 0) {
+        carrinho.classList.add('vazio');
+        carrinho.setAttribute('aria-disabled', 'true');
+      } else {
+        carrinho.classList.remove('vazio');
+        carrinho.removeAttribute('aria-disabled');
+      }
     });
   });
 
-  if (carrinho) carrinho.style.pointerEvents = 'auto';
-}
-
-/* ---------- P8: ativa "Encomendar" com a checkbox ---------- */
-function iniciarP8() {
-  const check = document.getElementById('check-aceito');
-  const btn = document.getElementById('btn-encomendar');
-  if (!check || !btn) return;
-
-  check.addEventListener('change', () => {
-    if (check.checked) {
-      btn.classList.remove('desativado');
-      btn.removeAttribute('aria-disabled');
-      btn.removeAttribute('tabindex');
-    } else {
-      btn.classList.add('desativado');
-      btn.setAttribute('aria-disabled', 'true');
-      btn.setAttribute('tabindex', '-1');
-    }
-  });
+  // Bloquear o clique do carrinho se estiver vazio
+  if (carrinho) {
+    carrinho.classList.add('vazio');
+    carrinho.setAttribute('aria-disabled', 'true');
+    carrinho.addEventListener('click', (e) => {
+      if (adicionados.size === 0) {
+        e.preventDefault();
+        alert('Adiciona pelo menos um produto ao carrinho antes de continuar.');
+      }
+    });
+  }
 }
 
 /* ---------- P10: pop-ups sequenciais ---------- */
