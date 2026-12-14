@@ -1410,6 +1410,10 @@ input:focus:not(:focus-visible) {
   z-index: 10;
 }
 .p15-btn-menu:hover { background: var(--azul-escuro); }
+/* Texto em HTML fica escondido em desktop (a imagem já tem o texto) */
+.p15-texto {
+  display: none;
+}
 /* ============================================================
    P16 — Sobre (painéis em zig-zag, colapsáveis)
    ============================================================ */
@@ -1780,7 +1784,7 @@ input:focus:not(:focus-visible) {
     margin: 1rem auto 0;
   }
 
-  /* ===== P15 — Cuidados: esconde imagem, mostra o texto em HTML ===== */
+   /* ===== P15 — Cuidados: esconde imagem, mostra o texto em HTML ===== */
   .pagina-p15 {
     padding: 1rem;
     background: var(--azul-medio) url('../img/wallpaper.jpg') center/cover no-repeat fixed;
@@ -1799,9 +1803,36 @@ input:focus:not(:focus-visible) {
   .p15-wrapper > img.bg {
     display: none; /* esconde a imagem */
   }
+  .p15-texto {
+    display: block; /* mostra os textos em mobile */
+    position: static;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding: 1rem;
+    border-radius: 6px;
+    color: var(--acinzentado);
+  }
+  .p15-texto-bloco {
+    background: var(--claro-amarelo);
+    border: 2px solid var(--azul-escuro);
+  }
+  .p15-texto-nova {
+    background: var(--azul-escuro);
+    color: var(--claro-amarelo);
+    border: 2px solid var(--azul-medio);
+  }
+  .p15-texto-nova strong { color: var(--claro-amarelo); }
+  .p15-texto-atencao {
+    background: var(--claro-amarelo);
+    border: 2px solid var(--azul-escuro);
+  }
+  .p15-texto p { margin: 0 0 .5rem; }
+  .p15-texto ul, .p15-texto ol { padding-left: 1.4rem; margin: 0; }
   .p15-btn-menu {
     position: static;
     align-self: center;
     margin-top: 1rem;
   }
-}
