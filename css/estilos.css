@@ -1653,78 +1653,139 @@ input:focus:not(:focus-visible) {
    Responsivo adicional — P6, P7, P10, P11, P12, P15
    ============================================================ */
 
-/* ---------- TABLET / TELEMÓVEL (≤ 900px) ---------- */
+/* ============================================================
+   MOBILE — correções específicas (≤ 900px)
+   ============================================================ */
 @media (max-width: 900px) {
 
-  /* ===== P7 e P10 — sem scroll em desktop, com scroll em mobile ===== */
-  .pagina-loja {
+  /* ===== 1. P3 — Chat: layout de conversa de telemóvel ===== */
+  .pagina-chat {
     height: auto;
     min-height: 100vh;
     overflow: visible;
   }
-  .loja-app {
+  .chat-wrapper {
     height: auto;
     min-height: 100vh;
     overflow: visible;
   }
-  .loja-corpo {
+  .chat-app {
+    overflow: visible;
+    padding: 0;
+    gap: 0;
+  }
+  .chat-topo {
+    flex-direction: column;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem;
+    min-height: auto;
+    padding-right: 1rem; /* remove o espaço do X em mobile */
+    clip-path: none;     /* remove a quebra diagonal em mobile */
+  }
+  .chat-ferramentas {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  .chat-ferramentas img {
+    width: 32px;
+    height: 32px;
+  }
+  .chat-ferramentas div {
+    font-size: .8rem;
+  }
+  .chat-ferramentas div:nth-child(3) img {
+    transform: scale(1.15); /* ícone Voz menos aumentado em mobile */
+  }
+  .chat-logo {
+    font-size: 1.4rem;
+    padding: 0;
+  }
+  .chat-logo img {
+    width: 28px;
+    height: 28px;
+  }
+  .chat-corpo {
+    display: flex;
+    flex-direction: column;
+    padding: .75rem;
+    gap: .75rem;
+    overflow: visible;
+    min-height: 0;
+  }
+  .chat-avatares {
+    display: none; /* esconde os avatares laterais em mobile */
+  }
+  .chat-conversa {
+    width: 100%;
     overflow: visible;
   }
-  .loja-produtos {
-    overflow: visible;
+  .msg-recebida,
+  .msg-resposta {
+    width: 100%;
+    padding: .5rem .75rem;
+    border-radius: 10px;
   }
-  .loja-grelha {
-    flex: none;
-    height: auto;
+  .msg-cabeca {
+    font-size: 1rem;
+    padding: .4rem .75rem;
+    margin: 0 -.75rem .5rem;
   }
-  .produto img {
-    width: 70px;
-    height: 70px;
+  .msg-barra {
+    flex-wrap: wrap;
+    gap: .5rem;
+    font-size: .9rem;
+    padding: .35rem .6rem;
   }
-
-  /* ===== P11 — Tikokok, sem scroll em desktop, com scroll em mobile ===== */
-  .pagina-tikokok {
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
+  .msg-barra img {
+    width: 20px;
+    height: 20px;
   }
-  .tikokok-app {
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
+  .msg-texto {
+    font-size: .95rem;
+    padding: .5rem .75rem 0;
   }
-  .tikokok-corpo {
-    overflow: visible;
-    padding-bottom: 2rem;
-  }
-  .rodape-tikokok {
+  .msg-enviar {
     position: static;
-    margin-top: 1.5rem;
+    display: block;
+    margin: .75rem auto 0;
+    font-size: .9rem;
+  }
+  .chat-rodape {
+    padding: .4rem .5rem;
+    font-size: .85rem;
+    min-height: 32px;
   }
 
-  /* ===== P6 — Bloco de notas: imagem vira decoração, texto em HTML ===== */
+  /* ===== 2. P6 — Bloco de notas: legível em mobile ===== */
   .pagina-p6 {
     padding: 1rem;
+    display: block;
     min-height: auto;
   }
   .p6-wrapper {
     aspect-ratio: auto;
     max-width: 100%;
+    display: flex;
+    flex-direction: column;
   }
   .p6-wrapper > img.bg {
-    display: none; /* esconde a imagem (fica só o texto) */
+    display: none;
   }
   .p6-texto {
     position: static;
     width: 100%;
     height: auto;
+    max-height: none;
     overflow: visible;
     padding: 1rem;
     font-size: 1rem;
+    line-height: 1.55;
     background: var(--claro-amarelo);
     border: 3px solid var(--azul-escuro);
     border-radius: 6px;
-    color: var(--acinzentado);
   }
   .p6-fechar {
     position: fixed;
@@ -1732,64 +1793,207 @@ input:focus:not(:focus-visible) {
     right: .75rem;
     width: 44px;
     height: 44px;
+    background: var(--azul-medio);
+    border-radius: 50%;
     z-index: 100;
   }
 
-  /* ===== P12 — Documentos: esconde imagem, mostra os itens em grelha ===== */
-  .pagina-p12 {
+  /* ===== 3. P4 — Banco: layout em coluna ===== */
+  .banco-topo {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    background: var(--azul-medio);
+    padding: 0;
+  }
+  .banco-logo-faixa {
+    clip-path: none;
+    width: 100%;
+    min-width: 0;
+    padding: .75rem;
+    background: var(--claro-amarelo);
+    justify-content: center;
+  }
+  .banco-logo-faixa img {
+    height: auto;
+    max-height: 70px;
+    max-width: 100%;
+  }
+  .banco-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 0 .5rem;
+    width: 100%;
+  }
+  .banco-menu button {
+    font-size: .85rem;
+    padding: .5rem .8rem;
+    border-radius: 6px;
+    margin: 2px;
+  }
+  .banco-corpo {
     padding: 1rem;
-    background: var(--azul-medio) url('../img/wallpaper.jpg') center/cover no-repeat fixed;
+  }
+  .banco-instrucao {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  .form-login h2 {
+    font-size: 1.8rem;
+  }
+  .form-login label {
+    font-size: 1rem;
+  }
+  .form-login input,
+  .linha-password input {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+  .linha-password {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .5rem;
+  }
+  .btn-entrar {
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* ===== 4. P7 — Loja: categorias retráteis em mobile ===== */
+  .loja-corpo {
+    display: block; /* remove o grid 240px + 1fr */
+    overflow: visible;
+  }
+  .loja-categorias {
+    border-right: none;
+    border-bottom: 2px solid var(--azul-medio);
+    padding: .5rem .75rem;
+    overflow: visible;
+  }
+  .loja-categorias h2 {
+    font-size: 1rem;
+    margin: 0 0 .5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .loja-categorias h2::after {
+    content: '▾';
+    font-size: 1rem;
+  }
+  .loja-categorias ul {
+    display: none; /* lista de categorias escondida */
+  }
+  .loja-categorias.aberta ul {
+    display: block;
+    margin-top: .5rem;
+  }
+  .loja-categorias.aberta h2::after {
+    content: '▴';
+  }
+  .loja-categorias li {
+    font-size: .95rem;
+    margin-bottom: .5rem;
+  }
+  .loja-produtos {
+    padding: .75rem;
+    overflow: visible;
+  }
+  .loja-grelha {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 100%;
+  }
+  .produto img {
+    width: 70px;
+    height: 70px;
+  }
+  .btn-adicionar {
+    font-size: .85rem;
+    padding: .3rem .8rem;
+  }
+  .loja-topo {
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .5rem .75rem;
+  }
+  .loja-logo {
+    font-size: 1.6rem;
+  }
+  .loja-pesquisa {
+    flex-basis: 100%;
+  }
+  .loja-pesquisa input {
+    font-size: .95rem;
+    padding: .4rem .75rem;
+  }
+  .icone-carrinho {
+    width: 44px;
+    height: 44px;
+  }
+  .loja-rodape {
+    font-size: .9rem;
+    padding: .5rem .75rem;
+  }
+
+  /* ===== 5. P12 — Documentos: 12 checkboxes visíveis em grelha ===== */
+  .pagina-p12 {
+    padding: .75rem;
   }
   .p12-wrapper {
     aspect-ratio: auto;
     max-width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
     background: var(--claro-amarelo);
     border: 3px solid var(--azul-escuro);
     border-radius: 6px;
-    padding: 1rem;
+    padding: .75rem;
+    gap: .75rem;
   }
   .p12-wrapper > img.bg {
-    display: none; /* esconde a imagem da janela */
+    display: none;
   }
   .p12-itens {
     position: static;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    gap: .5rem;
     pointer-events: auto;
   }
   .p12-item {
     position: static;
     transform: none;
     width: auto;
-    padding: .75rem;
+    padding: .5rem .25rem;
     background: var(--azul-claro);
     border: 2px solid var(--azul-escuro);
     border-radius: 4px;
     font-family: var(--fonte-corpo);
-    font-size: .85rem;
+    font-size: .75rem;
     text-align: center;
   }
   .p12-item input[type="checkbox"] {
-    width: 24px;
-    height: 24px;
-    margin-top: .5rem;
+    width: 22px;
+    height: 22px;
+    margin-top: .35rem;
   }
   .p12-concluir {
     position: static;
     width: 100%;
-    max-width: 220px;
-    height: 48px;
-    margin: 1rem auto 0;
+    max-width: 200px;
+    height: 44px;
+    margin: .5rem auto 0;
+    display: block;
   }
 
-   /* ===== P15 — Cuidados: esconde imagem, mostra o texto em HTML ===== */
+  /* ===== 6. P15 — Cuidados: botão "Menu Principal" visível ===== */
   .pagina-p15 {
-    padding: 1rem;
-    background: var(--azul-medio) url('../img/wallpaper.jpg') center/cover no-repeat fixed;
+    padding: .75rem;
+    display: block;
+    min-height: 100vh;
   }
   .p15-wrapper {
     aspect-ratio: auto;
@@ -1803,18 +2007,18 @@ input:focus:not(:focus-visible) {
     padding: 1rem;
   }
   .p15-wrapper > img.bg {
-    display: none; /* esconde a imagem */
+    display: none;
   }
   .p15-texto {
-    display: block; /* mostra os textos em mobile */
+    display: block;
     position: static;
     width: 100%;
     height: auto;
     overflow: visible;
-    font-size: 1rem;
+    font-size: .95rem;
     line-height: 1.5;
-    padding: 1rem;
-    border-radius: 6px;
+    padding: .75rem;
+    border-radius: 4px;
     color: var(--acinzentado);
   }
   .p15-texto-bloco {
@@ -1831,10 +2035,16 @@ input:focus:not(:focus-visible) {
     background: var(--claro-amarelo);
     border: 2px solid var(--azul-escuro);
   }
-  .p15-texto p { margin: 0 0 .5rem; }
-  .p15-texto ul, .p15-texto ol { padding-left: 1.4rem; margin: 0; }
+  .p15-texto p { margin: 0 0 .4rem; }
+  .p15-texto ul, .p15-texto ol { padding-left: 1.2rem; margin: 0; }
   .p15-btn-menu {
     position: static;
-    align-self: center;
-    margin-top: 1rem;
+    display: block;
+    text-align: center;
+    margin: 1rem auto 0;
+    width: 100%;
+    max-width: 260px;
+    font-size: 1rem;
+    padding: .6rem 1.2rem;
   }
+}
