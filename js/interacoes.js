@@ -26,6 +26,26 @@ function iniciarP3() {
   if (msgTexto) msgTexto.innerHTML = '';
   if (textoResp) textoResp.textContent = '';
 
+  function escreverHTML(container, html, velocidade, callback) {
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    container.innerHTML = '';
+    const textoTotal = temp.textContent;
+    let idx = 0;
+
+    function passo() {
+      if (idx <= textoTotal.length) {
+        container.textContent = textoTotal.slice(0, idx);
+        idx++;
+        setTimeout(passo, velocidade);
+      } else {
+        container.innerHTML = html;
+        if (callback) callback();
+      }
+    }
+    passo();
+  }
+
   function escreverTexto(elemento, texto, velocidade, callback) {
     let i = 0;
     function passo() {
@@ -39,6 +59,21 @@ function iniciarP3() {
     }
     passo();
   }
+
+  setTimeout(() => {
+    if (msgTexto) {
+      escreverHTML(msgTexto, textoOriginal1, 20, () => {
+        if (textoResp) {
+          setTimeout(() => {
+            escreverTexto(textoResp, textoOriginal2, 25);
+          }, 500);
+        }
+      });
+    } else if (textoResp) {
+      escreverTexto(textoResp, textoOriginal2, 25);
+    }
+  }, 400);
+}
 
   // A mensagem recebida tem HTML (<strong>, <a>) — escrevemos o texto completo do <p> que já está no HTML.
   // Para simplificar, fazemos typewriting no texto completo, mas preservando os elementos no fim.
@@ -143,7 +178,7 @@ function iniciarP8() {
   });
 }
 
-/* ---------- P10: pop-ups sequenciais a apontar para erros ---------- */
+/* ---------- P10: pop-ups sequenciais ---------- */
 function iniciarP10() {
   const popup = document.getElementById('popup-p10');
   const texto = document.getElementById('popup-p10-texto');
@@ -153,7 +188,7 @@ function iniciarP10() {
 
   const passos = [
     {
-      texto: 'Muitos browsers atuais identificam automaticamente quando um site é inseguro, emitindo um aviso, no entanto, isto não é 100% garantido, portanto, é sempre melhor termos as seguintes informações em mente.',
+      texto: 'Muitos browsers atuais identificam automaticamente quando um site é inseguro. Emitindo um aviso, no entanto, isto não é 100% garantido, portanto, é sempre melhor termos as seguintes informações em mente.',
       anchor: null
     },
     {
@@ -248,6 +283,7 @@ function iniciarP10() {
   });
 
   setTimeout(posicionar, 50);
+}
 }
 /* ---------- P11: typewriting nos campos ---------- */
 function iniciarP11Typing() {
