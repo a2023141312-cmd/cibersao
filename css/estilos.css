@@ -277,22 +277,22 @@ input:focus:not(:focus-visible) {
   border: 3px solid var(--azul-escuro);
   border-radius: 6px; padding: 2rem; text-align: center;
 }
-
 /* ============================================================
-   P3 — Chat
+   P3 — Chat (sem scroll, barra azul a toda a largura)
    ============================================================ */
 .pagina-chat {
-  padding: 0; min-height: 100vh;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
   background: var(--azul-claro);
-  display: flex; align-items: flex-start; justify-content: center;
+  display: flex;
+  flex-direction: column;
 }
 .chat-wrapper {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  max-height: 100vh;
+  height: 100vh;
   background: var(--azul-claro);
-  padding: 1.5rem 1rem 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -325,99 +325,167 @@ input:focus:not(:focus-visible) {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding-top: 3rem;
+  gap: 0;
+  padding: 0;
   min-height: 0;
-  overflow-y: auto;
+  overflow: hidden;
 }
 .chat-topo {
-  display: flex; justify-content: space-between; align-items: center;
-  gap: 1rem; padding: .75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .6rem 1.5rem;
   background: var(--azul-medio);
-  border-radius: 6px 6px 0 0; flex-wrap: wrap;
+  border-radius: 0;
+  flex-wrap: nowrap;
+  width: 100%;
+  flex-shrink: 0;
+  min-height: 90px;
 }
-.chat-ferramentas { display: flex; gap: 1.8rem; padding-left: .5rem; }
+.chat-ferramentas {
+  display: flex;
+  gap: 1.8rem;
+  padding-left: 0;
+}
 .chat-ferramentas div {
-  display: flex; flex-direction: column; align-items: center; gap: .25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
   color: var(--claro-amarelo);
-  font-family: var(--fonte-sub); font-size: 1rem;
+  font-family: var(--fonte-sub);
+  font-size: 1rem;
   text-shadow: 1px 1px 0 var(--acinzentado);
 }
 .chat-ferramentas img {
-  width: 42px; height: 42px;
-  object-fit: contain; image-rendering: pixelated;
-  display: block; margin: 0 auto;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+  margin: 0 auto;
+}
+/* Ícone Voz maior (3.º) */
+.chat-ferramentas div:nth-child(3) img {
+  transform: scale(1.35);
 }
 .chat-logo {
-  display: flex; align-items: center; gap: .5rem;
-  font-family: var(--fonte-sub); font-size: 2rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: var(--fonte-sub);
+  font-size: 2rem;
   color: var(--claro-amarelo);
   text-shadow: 2px 2px 0 var(--azul-escuro);
   padding: .25rem 1rem;
 }
 .chat-logo img { width: 36px; height: 36px; object-fit: contain; }
 .chat-corpo {
-  flex: 1; display: grid;
-  grid-template-columns: 1fr 200px;
-  gap: 1.5rem; padding: 0 .5rem;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  min-height: 0;
+  overflow: hidden;
 }
-.chat-conversa { display: flex; flex-direction: column; gap: 1.5rem; }
+.chat-conversa {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+  overflow: hidden;
+}
 .msg-recebida {
   background: var(--claro-amarelo);
-  border-radius: 12px; overflow: hidden;
+  border-radius: 12px;
+  overflow: hidden;
   padding: 0 1rem .75rem;
-  min-height: 200px;
+  flex-shrink: 0;
 }
 .msg-cabeca {
-  background: var(--azul-escuro); color: var(--claro-amarelo);
-  margin: 0 -1rem .75rem; padding: .55rem 1rem;
-  font-family: var(--fonte-sub); font-size: 1.2rem;
+  background: var(--azul-escuro);
+  color: var(--claro-amarelo);
+  margin: 0 -1rem .75rem;
+  padding: .55rem 1rem;
+  font-family: var(--fonte-sub);
+  font-size: 1.2rem;
 }
 .link-suspeito { text-decoration: underline; color: var(--azul-escuro); }
 .msg-resposta {
   background: var(--claro-amarelo);
-  border-radius: 12px; overflow: hidden;
+  border-radius: 12px;
+  overflow: hidden;
   padding: 0 0 .75rem 0;
-  position: relative; min-height: 130px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 .msg-barra {
-  display: flex; gap: 1.5rem; align-items: center;
-  background: var(--azul-escuro); color: var(--claro-amarelo);
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  background: var(--azul-escuro);
+  color: var(--claro-amarelo);
   padding: .4rem 1rem;
-  font-family: var(--fonte-sub); font-size: 1.1rem;
+  font-family: var(--fonte-sub);
+  font-size: 1.1rem;
 }
 .msg-barra img { width: 26px; height: 26px; vertical-align: middle; }
 .msg-barra .etiquetado { display: inline-flex; align-items: center; gap: .35rem; }
+.msg-barra-tu {
+  font-family: var(--fonte-sub);
+  font-size: 1.1rem;
+  color: var(--claro-amarelo);
+  font-weight: bold;
+}
 .msg-texto {
-  padding: .65rem 1rem .25rem; margin: 0;
-  font-family: var(--fonte-sub); font-size: 1.1rem;
+  padding: .65rem 1rem .25rem;
+  margin: 0;
+  font-family: var(--fonte-sub);
+  font-size: 1.1rem;
 }
 .msg-enviar {
-  position: absolute; bottom: .75rem; right: 1rem;
-  background: var(--azul-claro); color: var(--azul-escuro);
+  position: absolute;
+  bottom: .75rem;
+  right: 1rem;
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
   border: 2px solid var(--azul-medio);
   padding: .35rem 1.2rem;
-  font-family: var(--fonte-sub); font-size: 1rem;
+  font-family: var(--fonte-sub);
+  font-size: 1rem;
   cursor: not-allowed;
 }
 .chat-avatares {
-  display: flex; flex-direction: column; gap: 2rem;
-  align-items: center; justify-content: space-between;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 0;
+  overflow: hidden;
 }
 .avatar {
-  display: flex; flex-direction: column; align-items: center;
-  gap: .5rem; width: 100%;
-  font-family: var(--fonte-corpo); font-size: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  max-width: 180px;
+  font-family: var(--fonte-corpo);
+  font-size: 1.05rem;
   color: var(--acinzentado);
 }
 .avatar-caixa {
-  width: 100%; aspect-ratio: 1 / 1;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   background: var(--azul-medio);
   border: 1px solid var(--azul-escuro);
 }
 .chat-rodape {
-  position: sticky;
-  bottom: 0;
+  flex-shrink: 0;
   padding: .5rem 1rem;
   text-align: center;
   font-family: var(--fonte-sub);
@@ -425,117 +493,10 @@ input:focus:not(:focus-visible) {
   color: var(--azul-escuro);
   background: var(--azul-claro);
   border-top: 2px solid var(--azul-medio);
-  margin-top: auto;
   min-height: 40px;
-  z-index: 4;
 }
 .chat-rodape marquee { width: 100%; }
 .chat-rodape strong { letter-spacing: 1px; }
-
-/* ============================================================
-   P4 — Banco (BANCOINC)
-   ============================================================ */
-.pagina-banco {
-  background: var(--claro-amarelo); padding: 0; min-height: 100vh;
-}
-.banco-app { min-height: 100vh; display: flex; flex-direction: column; }
-.banco-topo {
-  position: relative; background: var(--azul-medio);
-  display: flex; justify-content: space-between; align-items: flex-end;
-  padding: 0; min-height: 140px;
-  border-bottom: 3px solid var(--azul-escuro);
-  flex-wrap: wrap; overflow: hidden;
-}
-.banco-logo-faixa {
-  background: var(--claro-amarelo); padding: 0;
-  clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
-  align-self: stretch; display: flex; align-items: center;
-  min-width: 260px;
-}
-.banco-logo-faixa img {
-  height: 100%; max-height: 140px;
-  width: auto; object-fit: contain; display: block;
-}
-.banco-menu {
-  display: flex; gap: 0;
-  align-self: flex-end; padding-right: 1rem;
-}
-.banco-menu button {
-  background: var(--azul-escuro); color: var(--claro-amarelo);
-  border: 2px solid var(--claro-amarelo);
-  border-bottom: none;
-  border-radius: 10px 10px 0 0;
-  padding: .75rem 1.6rem;
-  font-family: var(--fonte-corpo); font-size: 1.1rem;
-  cursor: pointer; margin-left: -2px;
-}
-.banco-menu button.ativo {
-  background: var(--azul-claro); color: var(--azul-escuro);
-  border-color: var(--azul-claro);
-}
-.banco-corpo { padding: 1.5rem 2rem 2rem; flex: 1; }
-.banco-instrucao {
-  font-family: var(--fonte-corpo);
-  font-size: 1.2rem;
-  margin: 0 0 2rem;
-  color: var(--acinzentado);
-  max-width: none;
-  line-height: 1.5;
-}
-.form-login { max-width: 620px; }
-.form-login h2 {
-  font-family: var(--fonte-sub);
-  font-size: 2.6rem;
-  letter-spacing: 2px;
-  margin: 0 0 1.5rem;
-  color: var(--acinzentado);
-  font-weight: normal;
-}
-.form-login label {
-  display: block;
-  font-family: var(--fonte-corpo);
-  font-size: 1.15rem;
-  margin-bottom: .35rem;
-}
-.form-login input,
-.linha-password input {
-  flex: 0 0 auto;
-  width: 100%;
-  max-width: 400px;
-  min-width: 0;
-  margin-bottom: 0;
-}
-.linha-password {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.btn-entrar {
-  display: inline-block;
-  background: var(--azul-escuro);
-  color: var(--claro-amarelo);
-  padding: .55rem 1.6rem;
-  border: 2px solid var(--azul-medio);
-  font-family: var(--fonte-corpo);
-  font-size: 1.1rem;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 2px 2px 0 rgba(72, 67, 64, 0.2);
-  transition: opacity .15s;
-}
-.btn-link {
-  display: inline-block;
-  background: none;
-  border: none;
-  padding: 0;
-  margin-top: .75rem;
-  text-decoration: underline;
-  color: var(--acinzentado);
-  font-family: var(--fonte-corpo);
-  font-size: 1.05rem;
-  cursor: pointer;
-}
 /* ============================================================
    Ecrãs de erro (P5 / P9 / P13 / P14)
    ============================================================ */
@@ -654,8 +615,7 @@ input:focus:not(:focus-visible) {
 .pagina-loja {
   background: var(--azul-escuro);
   padding: 0;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
 }
 .loja-app {
   height: 100vh;
