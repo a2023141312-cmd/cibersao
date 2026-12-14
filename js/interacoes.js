@@ -17,7 +17,6 @@ function iniciarP3() {
   const msgTexto = document.querySelector('.msg-recebida .msg-conteudo');
   const textoResp = document.getElementById('texto-resposta');
   if (!msgTexto && !textoResp) return;
-
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const textoOriginal1 = msgTexto ? msgTexto.innerHTML : '';
@@ -55,46 +54,6 @@ function iniciarP3() {
         setTimeout(passo, velocidade);
       } else if (callback) {
         callback();
-      }
-    }
-    passo();
-  }
-
-  setTimeout(() => {
-    if (msgTexto) {
-      escreverHTML(msgTexto, textoOriginal1, 20, () => {
-        if (textoResp) {
-          setTimeout(() => {
-            escreverTexto(textoResp, textoOriginal2, 25);
-          }, 500);
-        }
-      });
-    } else if (textoResp) {
-      escreverTexto(textoResp, textoOriginal2, 25);
-    }
-  }, 400);
-}
-
-  // A mensagem recebida tem HTML (<strong>, <a>) — escrevemos o texto completo do <p> que já está no HTML.
-  // Para simplificar, fazemos typewriting no texto completo, mas preservando os elementos no fim.
-  function escreverHTML(container, html, velocidade, callback) {
-    // Solução robusta: criar um nó temporário e revelar letra a letra o texto, mantendo as tags.
-    const temp = document.createElement('div');
-    temp.innerHTML = html;
-    container.innerHTML = '';
-
-    const textoTotal = temp.textContent;
-    let idx = 0;
-
-    function passo() {
-      if (idx <= textoTotal.length) {
-        container.textContent = textoTotal.slice(0, idx);
-        idx++;
-        setTimeout(passo, velocidade);
-      } else {
-        // No fim, restaurar o HTML original (com <strong> e <a>)
-        container.innerHTML = html;
-        if (callback) callback();
       }
     }
     passo();
@@ -284,7 +243,7 @@ function iniciarP10() {
 
   setTimeout(posicionar, 50);
 }
-}
+
 /* ---------- P11: typewriting nos campos ---------- */
 function iniciarP11Typing() {
   const user = document.getElementById('user-tk');
