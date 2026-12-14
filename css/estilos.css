@@ -1495,7 +1495,7 @@ input:focus:not(:focus-visible) {
   display: flex;
   align-items: center;
   gap: .6rem;
-  margin-bottom: -3px; /* "cola" ao painel, sem linha solta */
+  margin-bottom: -3px;
   z-index: 2;
 }
 .tab-titulo .seta {
@@ -1510,7 +1510,7 @@ input:focus:not(:focus-visible) {
   padding: 0;
 }
 .tab.aberta .tab-conteudo {
-  max-height: 400px;
+  max-height: 500px;
   padding-top: .75rem;
 }
 .tab-conteudo p { margin: 0; }
