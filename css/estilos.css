@@ -1099,30 +1099,26 @@ input:focus:not(:focus-visible) {
 .pagina-tikokok {
   background: var(--claro-amarelo);
   padding: 0;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
 }
 .tikokok-app {
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   background: var(--claro-amarelo);
-  overflow: hidden;
 }
 .tikokok-corpo {
   flex: 1;
   position: relative;
-  padding: 3rem 2rem 7rem;
+  padding: 3rem 2rem 6rem;
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
 }
 .nota-lateral {
   position: absolute;
   top: 2.5rem;
-  left: 3rem;
-  width: 320px;
+  left: 2.5rem;
+  width: 300px;
   background: var(--azul-escuro);
   color: var(--claro-amarelo);
   border-radius: 6px;
@@ -1145,26 +1141,32 @@ input:focus:not(:focus-visible) {
   border-radius: 6px 6px 0 0;
 }
 .barra-nota img {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   image-rendering: pixelated;
   display: block;
 }
-.nota-lateral p { padding: .85rem 1rem .4rem; margin: 0; }
+.nota-lateral p {
+  padding: .85rem 1rem .4rem;
+  margin: 0;
+}
+
+/* Centro — formulário centrado (não deslocado para a direita) */
 .tikokok-centro {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0 auto 0 38%;
+  margin: 0 auto;
   max-width: 720px;
   width: 100%;
+  padding-top: 1rem;
 }
 .logo-tikokok {
-  height: clamp(90px, 12vw, 130px);
+  height: clamp(80px, 10vw, 110px);
   width: auto;
   display: block;
-  margin: 0 0 1rem;
+  margin: 0 0 .5rem;
 }
 .form-registo {
   background: var(--azul-claro);
@@ -1252,30 +1254,27 @@ input:focus:not(:focus-visible) {
 }
 .botao-tikokok:hover { transform: translateY(-1px); }
 
+/* Rodapé — barra azul-clara em baixo, com 5 links azul-médio */
 .rodape-tikokok {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  background: var(--azul-medio);
+  background: var(--azul-claro);
   border-top: 2px solid var(--azul-escuro);
-  padding: 1rem 3rem;
+  padding: 1rem 2.5rem;
   display: flex;
-  gap: 0;
+  gap: 4px;
   flex-wrap: wrap;
+  margin-top: auto;
 }
 .rodape-tikokok a {
-  background: var(--azul-escuro);
+  background: var(--azul-medio);
   color: var(--claro-amarelo);
-  padding: .45rem 1.4rem;
+  padding: .5rem 1.4rem;
   text-decoration: none;
-  border: 2px solid var(--claro-amarelo);
+  border: 2px solid var(--azul-escuro);
   font-family: var(--fonte-corpo);
   font-size: 1rem;
-  margin-right: 4px;
-  margin-bottom: 4px;
+  border-radius: 4px 4px 0 0;
 }
-.rodape-tikokok a:first-child { border-radius: 4px 0 0 4px; }
-.rodape-tikokok a:last-child { border-radius: 0 4px 4px 0; }
-.rodape-tikokok a:hover { background: var(--azul-escuro); filter: brightness(1.15); }
+.rodape-tikokok a:hover { background: var(--azul-escuro); }
 /* ============================================================
    P12 — Documentos (imagem com rótulos + checkboxes HTML + botão imagem)
    Imagem: documentosinterface.png (1280×703) — rótulos incluídos, sem botão, sem checkboxes
