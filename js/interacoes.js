@@ -182,11 +182,11 @@ function iniciarP10() {
   anchor: '#url-p10', offsetX: -140, seta: 'cima', margemAbaixo: 8
 },
 {
-  texto: 'O próprio link pode falar muito no caso de um site com vulnerabilidades. Procura sempre estar em websites que apresentem "https" em seus urls, em vez de apenas "http". ...',
+  texto: 'O próprio link pode falar muito no caso de um site com vulnerabilidades. Procura sempre estar em websites que apresentem "https" em seus urls, em vez de apenas "http". Os primeiros apresentam uma camada extra de encriptação, o que garante que os nossos dados são mantidos privados e seguros. Lembra-te, “S” de “Segurança”. ',
   anchor: '#url-p10', offsetX: -40, seta: 'cima', margemAbaixo: 8
 },
 {
-  texto: 'O link apresenta um formato incomum que não estás habituado a ver? Suspeita! ...',
+  texto: 'O link apresenta um formato incomum que não estás habituado a ver? Suspeita! Averigua se o nome do website e o nome apresentado no link correspondem, se há outros pequenos erros na escrita',
   anchor: '#url-p10', offsetX: 60, seta: 'cima', margemAbaixo: 8
 },
     {
