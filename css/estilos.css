@@ -1036,6 +1036,8 @@ input:focus:not(:focus-visible) {
   padding: .9rem 1.1rem;
   max-width: 340px;
   min-width: 220px;
+  max-height: calc(100vh - 32px);   /* nunca maior que o ecrã */
+  overflow-y: auto;                 /* scroll interno se o texto for longo */
   box-shadow: 0 12px 30px rgba(72, 67, 64, 0.35);
   z-index: 50;
   transition: top .35s ease, left .35s ease;
