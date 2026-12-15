@@ -1468,39 +1468,42 @@ input:focus:not(:focus-visible) {
 }
 .tab {
   position: relative;
-  border: 3px solid var(--claro-amarelo);
-  border-radius: 14px;
-  padding: 2.2rem 2rem 1rem;
+  border: 2px solid var(--claro-amarelo);
+  border-top: none;
+  border-radius: 10px;
+  padding: 2.4rem 2rem 1rem;
   color: var(--claro-amarelo);
   font-family: var(--fonte-corpo);
   font-size: 1rem;
   line-height: 1.5;
-  box-shadow: 0 8px 20px rgba(72, 67, 64, 0.22);
+  box-shadow: 0 6px 16px rgba(72, 67, 64, 0.22);
   transition: padding .3s ease;
 }
 .tab-titulo {
   position: absolute;
-  top: -1.2rem;
+  top: -1.6rem;
   left: 1.5rem;
   background: inherit;
-  color: var(--claro-amarelo);
-  border: 3px solid var(--claro-amarelo);
-  border-bottom: none;
+  color: inherit;
+  border: 2px solid var(--claro-amarelo);
+  border-bottom: 2px solid var(--azul-escuro);
   border-radius: 10px 10px 0 0;
   font-family: var(--fonte-sub);
-  font-size: 1.4rem;
+  font-size: 1.6rem;
+  font-weight: bold;
   letter-spacing: 1px;
-  padding: .35rem 1.2rem;
+  padding: .35rem 1.4rem;
   white-space: nowrap;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: .6rem;
-  margin-bottom: -3px;
+  margin-bottom: -2px;
   z-index: 2;
+  line-height: 1;
 }
 .tab-titulo .seta {
-  font-size: .9em;
+  font-size: .85em;
   transition: transform .2s;
 }
 .tab.aberta .tab-titulo .seta { transform: rotate(180deg); }
@@ -1516,7 +1519,7 @@ input:focus:not(:focus-visible) {
 }
 .tab-conteudo p { margin: 0; }
 
-/* Painéis em zig-zag (mesmas cores da referência) */
+/* Painéis em zig-zag */
 .tab-autoria {
   background: var(--azul-escuro);
   margin-left: 30%;
@@ -1524,7 +1527,11 @@ input:focus:not(:focus-visible) {
   margin-top: -3rem;
   z-index: 4;
 }
-.tab-autoria .tab-titulo { left: auto; right: 1.5rem; }
+.tab-autoria .tab-titulo {
+  left: auto;
+  right: 1.5rem;
+  border-bottom-color: var(--azul-escuro);
+}
 
 .tab-ambito {
   background: var(--azul-claro);
@@ -1537,6 +1544,7 @@ input:focus:not(:focus-visible) {
 .tab-ambito .tab-titulo {
   color: var(--azul-escuro);
   border-color: var(--azul-escuro);
+  border-bottom-color: var(--azul-claro);
 }
 
 .tab-funciona {
@@ -1546,6 +1554,9 @@ input:focus:not(:focus-visible) {
   margin-top: 1rem;
   z-index: 2;
 }
+.tab-funciona .tab-titulo {
+  border-bottom-color: var(--azul-medio);
+}
 
 .tab-sobre {
   background: var(--azul-escuro);
@@ -1554,7 +1565,9 @@ input:focus:not(:focus-visible) {
   margin-top: 1rem;
   z-index: 1;
 }
-
+.tab-sobre .tab-titulo {
+  border-bottom-color: var(--azul-escuro);
+}
 /* ============================================================
    Responsivo geral
    ============================================================ */
