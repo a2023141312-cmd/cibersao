@@ -1485,7 +1485,7 @@ input:focus:not(:focus-visible) {
   display: none;
 }
 /* ============================================================
-   P16 — Sobre (zig-zag, painéis em posição absoluta, abas em cima)
+   P16 — Sobre (painéis em zig-zag, abas integradas no fluxo)
    ============================================================ */
 .pagina-sobre {
   min-height: 100vh;
@@ -1494,7 +1494,6 @@ input:focus:not(:focus-visible) {
   overflow: hidden;
 }
 .sobre-app {
-  position: relative;
   min-height: 100vh;
   width: 100%;
   padding: 4rem 2rem 2rem;
@@ -1528,115 +1527,98 @@ input:focus:not(:focus-visible) {
   display: block;
 }
 
-/* Container das tabs — ocupa a largura toda, com margem lateral */
+/* Container das tabs */
 .tabs {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-/* Painel genérico */
+/* Cada painel: a aba faz parte do fluxo (não é absolute) */
 .tab {
   position: relative;
   border: 2px solid var(--claro-amarelo);
-  border-top: none;
   border-radius: 10px;
-  padding: 2.4rem 2rem 1rem;
+  padding: 0;
+  margin-top: 2.5rem;    /* espaço para a aba (que está acima do painel) */
   color: var(--claro-amarelo);
   font-family: var(--fonte-corpo);
   font-size: 1rem;
   line-height: 1.5;
   box-shadow: 0 6px 16px rgba(72, 67, 64, 0.22);
-  transition: padding .3s ease;
-  min-height: 4rem;
 }
+.tab:first-child { margin-top: 0; }
+
+/* A aba (título) — é um bloco dentro do painel, com border-top e cantos */
 .tab-titulo {
-  position: absolute;
-  top: -1.6rem;
-  left: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
   background: inherit;
   color: inherit;
-  border: 2px solid var(--claro-amarelo);
-  border-bottom: none;   /* ← sem borda em baixo (funde-se com o painel) */
-  border-radius: 10px 10px 0 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
   font-family: var(--fonte-sub);
   font-size: 1.6rem;
   font-weight: bold;
   letter-spacing: 1px;
-  padding: .35rem 1.4rem;
+  padding: .55rem 1.4rem;
   white-space: nowrap;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  margin-bottom: -2px;
-  z-index: 10;
+  width: 100%;
+  justify-content: space-between;
   line-height: 1;
+  text-align: left;
 }
 .tab-titulo .seta {
   font-size: .85em;
   transition: transform .2s;
 }
 .tab.aberta .tab-titulo .seta { transform: rotate(180deg); }
+
+/* Conteúdo: escondido por omissão, aparece ao abrir */
 .tab-conteudo {
   max-height: 0;
   overflow: hidden;
   transition: max-height .35s ease, padding .35s ease;
-  padding: 0;
+  padding: 0 1.5rem;
 }
 .tab.aberta .tab-conteudo {
   max-height: 500px;
-  padding-top: .75rem;
+  padding: 0 1.5rem 1rem;
 }
 .tab-conteudo p { margin: 0; }
 
-/* ===== Posições absolutas dos painéis — zig-zag =====
-   Cada painel tem left e right fixos (percentagem do .tabs).
-   Resultado: escada com painéis de larguras diferentes, flutuando no meio.
-   ==================================================== */
-
-/* AUTORIA — mais à direita e mais largo */
+/* Cores e posições em zig-zag (margem lateral, sem absolute) */
 .tab-autoria {
   background: var(--azul-escuro);
   margin-left: 45%;
-  margin-right: 0;
-  z-index: 4;
 }
-
-/* ÂMBITO — mais à esquerda e mais estreito */
 .tab-ambito {
   background: var(--azul-claro);
   color: var(--acinzentado);
-  margin-left: 5%;
+  margin-left: 0;
   margin-right: 40%;
-  margin-top: .5rem;
-  z-index: 3;
 }
-
-
-/* COMO FUNCIONA — ao centro, mais largo */
+.tab-ambito .tab-titulo {
+  color: var(--azul-escuro);
+}
 .tab-funciona {
   background: var(--azul-medio);
   margin-left: 25%;
   margin-right: 5%;
-  margin-top: .5rem;
-  z-index: 2;
 }
-
-
-/* SOBRE — mais à esquerda e mais estreito */
 .tab-sobre {
   background: var(--azul-escuro);
-  margin-left: 5%;
+  margin-left: 0;
   margin-right: 40%;
-  margin-top: .5rem;
-  z-index: 1;
 }
-/* Responsivo — mobile: todos os painéis a toda a largura */
+
+/* Responsivo */
 @media (max-width: 900px) {
   .tab-autoria,
   .tab-ambito,
@@ -1647,7 +1629,7 @@ input:focus:not(:focus-visible) {
   }
   .tab-titulo {
     font-size: 1.1rem;
-    padding: .3rem .9rem;
+    padding: .45rem 1rem;
     white-space: normal;
   }
   .tabs {
