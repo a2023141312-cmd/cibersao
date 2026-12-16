@@ -1098,20 +1098,24 @@ input:focus:not(:focus-visible) {
 .pagina-tikokok {
   background: var(--claro-amarelo);
   padding: 0;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 .tikokok-app {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   background: var(--claro-amarelo);
+  overflow: hidden;
 }
 .tikokok-corpo {
   flex: 1;
   position: relative;
-  padding: 3rem 2rem 6rem;
+  padding: 2rem 2rem 5rem;
   display: flex;
   flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
 }
 .nota-lateral {
   position: absolute;
@@ -1258,12 +1262,15 @@ input:focus:not(:focus-visible) {
 
 /* Rodapé — barra azul-clara com links azul-médio */
 .rodape-tikokok {
-  background: var(--azul-claro);
-  border-top: 2px solid var(--azul-escuro);
-  padding: 1rem 2.5rem;
+  background: transparent;
+  border-top: none;
+  padding: 0;
   display: flex;
   gap: 4px;
   flex-wrap: wrap;
+  position: absolute;
+  bottom: 1.5rem;
+  left: 2.5rem;
 }
 .rodape-tikokok a {
   background: var(--azul-medio);
@@ -1312,6 +1319,27 @@ input:focus:not(:focus-visible) {
     font-size: .85rem;
     padding: .4rem .8rem;
   }
+   @media (max-width: 900px) {
+  .pagina-tikokok {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  .tikokok-app {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  .tikokok-corpo {
+    overflow: visible;
+    padding-bottom: 6rem;
+  }
+  .rodape-tikokok {
+    position: static;
+    padding: 1rem 0;
+    margin-top: 1rem;
+  }
+}
 }
 /* ============================================================
    P12 — Documentos (imagem com rótulos + checkboxes HTML + botão imagem)
