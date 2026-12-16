@@ -1456,7 +1456,7 @@ input:focus:not(:focus-visible) {
   display: none;
 }
 /* ============================================================
-   P16 — Sobre (zig-zag, abas em cima, painéis fechados por omissão)
+   P16 — Sobre (zig-zag, painéis centrados, abas coladas)
    ============================================================ */
 .pagina-sobre {
   min-height: 100vh;
@@ -1503,6 +1503,9 @@ input:focus:not(:focus-visible) {
   display: flex;
   flex-direction: column;
   gap: 0;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 .tab {
   position: relative;
@@ -1557,12 +1560,10 @@ input:focus:not(:focus-visible) {
 }
 .tab-conteudo p { margin: 0; }
 
-/* Painéis em zig-zag */
+/* Painéis em zig-zag com margens simétricas — cada um flutua no meio do ecrã */
 .tab-autoria {
   background: var(--azul-escuro);
-  margin-left: 30%;
-  margin-right: 0;
-  margin-top: -3rem;
+  margin: 0 0 0 40%;
   z-index: 4;
 }
 .tab-autoria .tab-titulo {
@@ -1574,9 +1575,7 @@ input:focus:not(:focus-visible) {
 .tab-ambito {
   background: var(--azul-claro);
   color: var(--acinzentado);
-  margin-left: 0;
-  margin-right: 30%;
-  margin-top: 1rem;
+  margin: 1rem 40% 0 0;
   z-index: 3;
 }
 .tab-ambito .tab-titulo {
@@ -1587,9 +1586,7 @@ input:focus:not(:focus-visible) {
 
 .tab-funciona {
   background: var(--azul-medio);
-  margin-left: 15%;
-  margin-right: 10%;
-  margin-top: 1rem;
+  margin: 1rem 10% 0 20%;
   z-index: 2;
 }
 .tab-funciona .tab-titulo {
@@ -1598,13 +1595,31 @@ input:focus:not(:focus-visible) {
 
 .tab-sobre {
   background: var(--azul-escuro);
-  margin-left: 0;
-  margin-right: 40%;
-  margin-top: 1rem;
+  margin: 1rem 50% 0 0;
   z-index: 1;
 }
 .tab-sobre .tab-titulo {
   border-bottom-color: var(--azul-escuro);
+}
+
+/* Responsivo — mobile: painéis a toda a largura */
+@media (max-width: 900px) {
+  .tab-autoria,
+  .tab-ambito,
+  .tab-funciona,
+  .tab-sobre {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .tab-titulo {
+    font-size: 1.1rem;
+    padding: .3rem .9rem;
+    white-space: normal;
+  }
+  .tabs {
+    max-width: 100%;
+  }
+}
 }
 /* ============================================================
    Responsivo geral
