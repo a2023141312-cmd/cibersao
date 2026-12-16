@@ -1599,10 +1599,10 @@ input:focus:not(:focus-visible) {
    Resultado: escada com painéis de larguras diferentes, flutuando no meio.
    ==================================================== */
 
-/* AUTORIA — direita, ocupa ~60% da largura */
+/* AUTORIA — mais à direita e mais largo */
 .tab-autoria {
   background: var(--azul-escuro);
-  margin-left: 40%;
+  margin-left: 45%;
   margin-right: 0;
   z-index: 4;
 }
@@ -1612,13 +1612,13 @@ input:focus:not(:focus-visible) {
   border-bottom-color: var(--azul-escuro);
 }
 
-/* ÂMBITO — esquerda, ocupa ~60% da largura */
+/* ÂMBITO — mais à esquerda e mais estreito */
 .tab-ambito {
   background: var(--azul-claro);
   color: var(--acinzentado);
-  margin-left: 0;
+  margin-left: 5%;
   margin-right: 40%;
-  margin-top: 1rem;
+  margin-top: .5rem;
   z-index: 3;
 }
 .tab-ambito .tab-titulo {
@@ -1627,30 +1627,29 @@ input:focus:not(:focus-visible) {
   border-bottom-color: var(--azul-claro);
 }
 
-/* COMO FUNCIONA — centro, ocupa ~80% da largura */
+/* COMO FUNCIONA — ao centro, mais largo */
 .tab-funciona {
   background: var(--azul-medio);
-  margin-left: 15%;
+  margin-left: 25%;
   margin-right: 5%;
-  margin-top: 1rem;
+  margin-top: .5rem;
   z-index: 2;
 }
 .tab-funciona .tab-titulo {
   border-bottom-color: var(--azul-medio);
 }
 
-/* SOBRE — esquerda, ocupa ~60% da largura */
+/* SOBRE — mais à esquerda e mais estreito */
 .tab-sobre {
   background: var(--azul-escuro);
-  margin-left: 0;
+  margin-left: 5%;
   margin-right: 40%;
-  margin-top: 1rem;
+  margin-top: .5rem;
   z-index: 1;
 }
 .tab-sobre .tab-titulo {
   border-bottom-color: var(--azul-escuro);
 }
-
 /* Responsivo — mobile: todos os painéis a toda a largura */
 @media (max-width: 900px) {
   .tab-autoria,
