@@ -1561,7 +1561,7 @@ input:focus:not(:focus-visible) {
   background: inherit;
   color: inherit;
   border: 2px solid var(--claro-amarelo);
-  border-bottom: 2px solid var(--azul-escuro);
+  border-bottom: none;   /* ← sem borda em baixo (funde-se com o painel) */
   border-radius: 10px 10px 0 0;
   font-family: var(--fonte-sub);
   font-size: 1.6rem;
@@ -1574,7 +1574,7 @@ input:focus:not(:focus-visible) {
   align-items: center;
   gap: .6rem;
   margin-bottom: -2px;
-  z-index: 2;
+  z-index: 10;
   line-height: 1;
 }
 .tab-titulo .seta {
@@ -1606,11 +1606,6 @@ input:focus:not(:focus-visible) {
   margin-right: 0;
   z-index: 4;
 }
-.tab-autoria .tab-titulo {
-  left: auto;
-  right: 1.5rem;
-  border-bottom-color: var(--azul-escuro);
-}
 
 /* ÂMBITO — mais à esquerda e mais estreito */
 .tab-ambito {
@@ -1621,11 +1616,7 @@ input:focus:not(:focus-visible) {
   margin-top: .5rem;
   z-index: 3;
 }
-.tab-ambito .tab-titulo {
-  color: var(--azul-escuro);
-  border-color: var(--azul-escuro);
-  border-bottom-color: var(--azul-claro);
-}
+
 
 /* COMO FUNCIONA — ao centro, mais largo */
 .tab-funciona {
@@ -1635,9 +1626,7 @@ input:focus:not(:focus-visible) {
   margin-top: .5rem;
   z-index: 2;
 }
-.tab-funciona .tab-titulo {
-  border-bottom-color: var(--azul-medio);
-}
+
 
 /* SOBRE — mais à esquerda e mais estreito */
 .tab-sobre {
@@ -1646,9 +1635,6 @@ input:focus:not(:focus-visible) {
   margin-right: 40%;
   margin-top: .5rem;
   z-index: 1;
-}
-.tab-sobre .tab-titulo {
-  border-bottom-color: var(--azul-escuro);
 }
 /* Responsivo — mobile: todos os painéis a toda a largura */
 @media (max-width: 900px) {
