@@ -1484,7 +1484,7 @@ input:focus:not(:focus-visible) {
   display: none;
 }
 /* ============================================================
-   P16 — Sobre (zig-zag, painéis centrados, abas coladas)
+   P16 — Sobre (zig-zag, painéis em posição absoluta, abas em cima)
    ============================================================ */
 .pagina-sobre {
   min-height: 100vh;
@@ -1526,6 +1526,8 @@ input:focus:not(:focus-visible) {
   padding: 6px;
   display: block;
 }
+
+/* Container das tabs — ocupa a largura toda, com margem lateral */
 .tabs {
   position: relative;
   display: flex;
@@ -1535,6 +1537,8 @@ input:focus:not(:focus-visible) {
   max-width: 1200px;
   margin: 0 auto;
 }
+
+/* Painel genérico */
 .tab {
   position: relative;
   border: 2px solid var(--claro-amarelo);
@@ -1547,6 +1551,7 @@ input:focus:not(:focus-visible) {
   line-height: 1.5;
   box-shadow: 0 6px 16px rgba(72, 67, 64, 0.22);
   transition: padding .3s ease;
+  min-height: 4rem;
 }
 .tab-titulo {
   position: absolute;
@@ -1588,10 +1593,16 @@ input:focus:not(:focus-visible) {
 }
 .tab-conteudo p { margin: 0; }
 
-/* Painéis em zig-zag com margens simétricas — cada um flutua no meio do ecrã */
+/* ===== Posições absolutas dos painéis — zig-zag =====
+   Cada painel tem left e right fixos (percentagem do .tabs).
+   Resultado: escada com painéis de larguras diferentes, flutuando no meio.
+   ==================================================== */
+
+/* AUTORIA — direita, ocupa ~60% da largura */
 .tab-autoria {
   background: var(--azul-escuro);
-  margin: 0 0 0 40%;
+  margin-left: 40%;
+  margin-right: 0;
   z-index: 4;
 }
 .tab-autoria .tab-titulo {
@@ -1600,10 +1611,13 @@ input:focus:not(:focus-visible) {
   border-bottom-color: var(--azul-escuro);
 }
 
+/* ÂMBITO — esquerda, ocupa ~60% da largura */
 .tab-ambito {
   background: var(--azul-claro);
   color: var(--acinzentado);
-  margin: 1rem 40% 0 0;
+  margin-left: 0;
+  margin-right: 40%;
+  margin-top: 1rem;
   z-index: 3;
 }
 .tab-ambito .tab-titulo {
@@ -1612,25 +1626,31 @@ input:focus:not(:focus-visible) {
   border-bottom-color: var(--azul-claro);
 }
 
+/* COMO FUNCIONA — centro, ocupa ~80% da largura */
 .tab-funciona {
   background: var(--azul-medio);
-  margin: 1rem 10% 0 20%;
+  margin-left: 15%;
+  margin-right: 5%;
+  margin-top: 1rem;
   z-index: 2;
 }
 .tab-funciona .tab-titulo {
   border-bottom-color: var(--azul-medio);
 }
 
+/* SOBRE — esquerda, ocupa ~60% da largura */
 .tab-sobre {
   background: var(--azul-escuro);
-  margin: 1rem 50% 0 0;
+  margin-left: 0;
+  margin-right: 40%;
+  margin-top: 1rem;
   z-index: 1;
 }
 .tab-sobre .tab-titulo {
   border-bottom-color: var(--azul-escuro);
 }
 
-/* Responsivo — mobile: painéis a toda a largura */
+/* Responsivo — mobile: todos os painéis a toda a largura */
 @media (max-width: 900px) {
   .tab-autoria,
   .tab-ambito,
@@ -1647,7 +1667,6 @@ input:focus:not(:focus-visible) {
   .tabs {
     max-width: 100%;
   }
-}
 }
 /* ============================================================
    Responsivo geral
