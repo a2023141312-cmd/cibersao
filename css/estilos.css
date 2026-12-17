@@ -1851,15 +1851,39 @@ input:focus:not(:focus-visible) {
     font-size: .85rem;
     min-height: 32px;
   }
-   /* P3 — X de sair não sobrepõe os ícones em mobile */
-.chat-fechar {
-  top: auto;
-  bottom: 1rem;
-  right: 1rem;
-  width: 44px;
-  height: 44px;
+/* ============================================================
+   P3 — faixa superior só em mobile (X no topo, sem sobrepor ícones)
+   Em desktop: invisível (não altera nada).
+   ============================================================ */
+@media (max-width: 900px) {
+  .chat-topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: .25rem .75rem;
+    background: var(--azul-medio);
+    min-height: 56px;
+  }
+  .chat-topbar .chat-fechar {
+    position: static;
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .chat-topbar .chat-fechar img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    display: block;
+  }
 }
-
  /* P6 — texto visível em mobile */
 .pagina-p6 {
   padding: 1rem;
