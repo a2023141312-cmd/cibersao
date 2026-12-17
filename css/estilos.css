@@ -2142,6 +2142,16 @@ input:focus:not(:focus-visible) {
     margin: .5rem auto 0;
     display: block;
   }
+  .p12-item .p12-label {
+    display: block;
+    font-family: var(--fonte-corpo);
+    font-size: .85rem;
+    color: var(--acinzentado);
+    margin-bottom: .35rem;
+    text-align: center;
+    line-height: 1.2;
+  }
+}
 
   /* ===== 6. P15 — Cuidados: botão "Menu Principal" visível ===== */
   .pagina-p15 {
