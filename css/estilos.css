@@ -1438,7 +1438,10 @@ input:focus:not(:focus-visible) {
   object-fit: contain;
 }
 .p12-concluir:hover { filter: brightness(1.1); }
-
+/* Rótulos em HTML — escondidos em desktop (o rótulo já está na imagem) */
+.p12-label {
+  display: none;
+}
 /* ============================================================
    P15 — Cuidados (imagem com texto incluído)
    Imagem: cuidadosinterface.png (1280×703) — texto incluído, sem X
@@ -2046,6 +2049,49 @@ input:focus:not(:focus-visible) {
   z-index: 5;
 }
 
+   /* ============================================================
+   MOBILE — P11 (rodapé fixo no fundo)
+   ============================================================ */
+@media (max-width: 900px) {
+  .pagina-tikokok {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  .tikokok-app {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  .tikokok-corpo {
+    overflow: visible;
+    padding-bottom: 7rem;
+  }
+  .rodape-tikokok {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--claro-amarelo);
+    border-top: 2px solid var(--azul-medio);
+    padding: .6rem .75rem;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    z-index: 10;
+  }
+  .rodape-tikokok a {
+    font-size: .8rem;
+    padding: .35rem .75rem;
+    border-radius: 4px 4px 0 0;
+    background: var(--azul-medio);
+    color: var(--claro-amarelo);
+    text-decoration: none;
+    border: 2px solid var(--azul-escuro);
+    font-family: var(--fonte-corpo);
+  }
+  .rodape-tikokok a:hover { background: var(--azul-escuro); }
+}
   /* ===== 5. P12 — Documentos: 12 checkboxes visíveis em grelha ===== */
   .pagina-p12 {
     padding: .75rem;
