@@ -1922,8 +1922,21 @@ input:focus:not(:focus-visible) {
   background: var(--azul-medio);
   border-radius: 50%;
   z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
 }
-
+.p6-fechar img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+   
   /* ===== 3. P4 — Banco: layout em coluna ===== */
   .banco-topo {
     flex-direction: column;
