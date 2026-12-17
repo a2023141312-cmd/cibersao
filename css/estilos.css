@@ -1848,45 +1848,54 @@ input:focus:not(:focus-visible) {
     font-size: .85rem;
     min-height: 32px;
   }
+   /* P3 — X de sair não sobrepõe os ícones em mobile */
+.chat-fechar {
+  top: auto;
+  bottom: 1rem;
+  right: 1rem;
+  width: 44px;
+  height: 44px;
+}
 
-  /* ===== 2. P6 — Bloco de notas: legível em mobile ===== */
-  .pagina-p6 {
-    padding: 1rem;
-    display: block;
-    min-height: auto;
-  }
-  .p6-wrapper {
-    aspect-ratio: auto;
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-  .p6-wrapper > img.bg {
-    display: none;
-  }
-  .p6-texto {
-    position: static;
-    width: 100%;
-    height: auto;
-    max-height: none;
-    overflow: visible;
-    padding: 1rem;
-    font-size: 1rem;
-    line-height: 1.55;
-    background: var(--claro-amarelo);
-    border: 3px solid var(--azul-escuro);
-    border-radius: 6px;
-  }
-  .p6-fechar {
-    position: fixed;
-    top: .75rem;
-    right: .75rem;
-    width: 44px;
-    height: 44px;
-    background: var(--azul-medio);
-    border-radius: 50%;
-    z-index: 100;
-  }
+ /* P6 — texto visível em mobile */
+.pagina-p6 {
+  padding: 1rem;
+  display: block;
+  min-height: auto;
+}
+.p6-wrapper {
+  aspect-ratio: auto;
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+.p6-wrapper > img.bg {
+  display: none;
+}
+.p6-texto {
+  position: static;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 1rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  background: var(--claro-amarelo);
+  border: 3px solid var(--azul-escuro);
+  border-radius: 6px;
+  display: block;
+}
+.p6-fechar {
+  position: fixed;
+  top: .75rem;
+  right: .75rem;
+  width: 44px;
+  height: 44px;
+  background: var(--azul-medio);
+  border-radius: 50%;
+  z-index: 100;
+}
 
   /* ===== 3. P4 — Banco: layout em coluna ===== */
   .banco-topo {
@@ -1990,6 +1999,7 @@ input:focus:not(:focus-visible) {
   .loja-produtos {
     padding: .75rem;
     overflow: visible;
+    padding-bottom: 80px;
   }
   .loja-grelha {
     grid-template-columns: repeat(2, 1fr);
@@ -2027,6 +2037,14 @@ input:focus:not(:focus-visible) {
     font-size: .9rem;
     padding: .5rem .75rem;
   }
+   /* P7 — rodapé azul colado ao fundo em mobile */
+.loja-rodape {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+}
 
   /* ===== 5. P12 — Documentos: 12 checkboxes visíveis em grelha ===== */
   .pagina-p12 {
